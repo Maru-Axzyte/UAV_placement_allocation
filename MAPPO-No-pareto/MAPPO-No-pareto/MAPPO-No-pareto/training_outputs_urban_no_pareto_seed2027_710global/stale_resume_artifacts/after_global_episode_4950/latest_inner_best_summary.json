@@ -1,0 +1,96 @@
+{
+  "batch_first_global_episode": 4941,
+  "batch_last_global_episode": 4950,
+  "training_phase": "joint_placement_allocation",
+  "ue_seeds": [
+    3602,
+    1780,
+    4875,
+    5082,
+    7177,
+    5704,
+    3069,
+    7005,
+    6261,
+    2661
+  ],
+  "placement_target_source": "initial_zero_shot",
+  "initial_zero_shot_score": [
+    44.269481481481
+  ],
+  "selection_objective": "mean_team_return",
+  "best_score": [
+    44.269481481481
+  ],
+  "best_inner_update": 1,
+  "inner_updates": 5,
+  "converged": true,
+  "stopped_by_safety_cap": false,
+  "evaluation_history": [
+    {
+      "inner_update": 0,
+      "mean_team_return": 44.269481481481,
+      "mean_served_count": 45.1,
+      "min_served_count": 41,
+      "mean_resource_cost": 0.8305185185185184,
+      "policy_kl": 0.0,
+      "improved": true,
+      "checks_without_improvement": 0
+    },
+    {
+      "inner_update": 1,
+      "mean_team_return": 44.269481481481,
+      "mean_served_count": 45.1,
+      "min_served_count": 41,
+      "mean_resource_cost": 0.8305185185185184,
+      "policy_kl": 0.001169086160231731,
+      "improved": false,
+      "matched_best": true,
+      "checks_without_improvement": 1
+    },
+    {
+      "inner_update": 2,
+      "mean_team_return": 43.960648148148,
+      "mean_served_count": 44.8,
+      "min_served_count": 38,
+      "mean_resource_cost": 0.8393518518518519,
+      "policy_kl": 0.0006332637754589614,
+      "improved": false,
+      "matched_best": false,
+      "checks_without_improvement": 2
+    },
+    {
+      "inner_update": 3,
+      "mean_team_return": 43.960648148148,
+      "mean_served_count": 44.8,
+      "min_served_count": 38,
+      "mean_resource_cost": 0.8393518518518519,
+      "policy_kl": 0.00024029336011475015,
+      "improved": false,
+      "matched_best": false,
+      "checks_without_improvement": 3
+    },
+    {
+      "inner_update": 4,
+      "mean_team_return": 43.960648148148,
+      "mean_served_count": 44.8,
+      "min_served_count": 38,
+      "mean_resource_cost": 0.8393518518518519,
+      "policy_kl": 3.2033314210714505e-05,
+      "improved": false,
+      "matched_best": false,
+      "checks_without_improvement": 4
+    },
+    {
+      "inner_update": 5,
+      "mean_team_return": 44.059518518519,
+      "mean_served_count": 44.9,
+      "min_served_count": 38,
+      "mean_resource_cost": 0.8404814814814815,
+      "policy_kl": 4.534818374337916e-05,
+      "improved": false,
+      "matched_best": false,
+      "checks_without_improvement": 5
+    }
+  ]
+}

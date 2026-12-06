@@ -1,0 +1,66 @@
+{
+  "placement_samples_collected": 7100,
+  "allocation_warmup_placement_samples": 100,
+  "joint_training_placement_samples": 7000,
+  "placement_only_samples": 0,
+  "placement_training_samples": 7000,
+  "placement_ppo_update_batches": 700,
+  "joint_placement_ppo_update_batches": 700,
+  "placement_only_ppo_update_batches": 0,
+  "allocation_training_episodes": 42040,
+  "allocation_updates": 4204,
+  "real_allocation_training_transitions": 2102000,
+  "deterministic_selection_evaluation_transitions": 2886600,
+  "counterfactual_preview_transitions": 47145796,
+  "optimizer_step_counts": {
+    "placement_actor": 7750,
+    "placement_critic": 1550,
+    "allocation_actor": 84080,
+    "allocation_critic": 134528,
+    "total": 227908
+  },
+  "frozen_allocation_sha256": "2862daf541e68da6f291535657784d0d1cdd20f33427d983f42fdf4184eea315",
+  "frozen_allocation_optimizer_steps": {
+    "allocation_actor": 84080,
+    "allocation_critic": 134528
+  },
+  "frozen_allocation_entropy_coef": 0.001,
+  "best_validation_summaries_by_phase": {
+    "joint_placement_allocation": {
+      "checkpoint_episode": 7000,
+      "checkpoint_path": "C:\\Users\\user0\\UAV\\MAPPO-No-pareto\\MAPPO-No-pareto\\training_outputs_urban_no_pareto_seed2027_710global\\checkpoints\\best_validation_global_episode_7000.pt",
+      "training_phase": "joint_placement_allocation",
+      "validation_seeds": [
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223
+      ],
+      "selection_objective": "mean_scalar_team_return",
+      "selection_score": [
+        47.847537037037
+      ],
+      "num_layouts": 10,
+      "num_evaluations": 10,
+      "mean_sum_reward": 47.84753703703704,
+      "std_sum_reward": 1.986834729699807,
+      "mean_allocation_return": 47.84753703703704,
+      "mean_placement_return": 47.84753703703704,
+      "mean_served_count": 48.7,
+      "min_served_count": 43,
+      "max_served_count": 50,
+      "perfect_count": 4,
+      "perfect_rate": 0.4,
+      "mean_total_used_power_w": 7.19,
+      "mean_total_used_prbs": 133.1
+    }
+  },
+  "active_wall_time_seconds": 105689.49319610023,
+  "wall_time_note": "Cumulative active process time; excludes downtime between an interrupted run and boundary resume."
+}

@@ -1,0 +1,263 @@
+Plan: 710 global episodes x 10 distinct maps = 7100 maps; warm-up=10, joint=700; training_seed=2027
+Archived 6 stale post-boundary artifacts.
+[placement update 684] KL=0.012614
+[allocation update 3757] KL=0.000001
+[allocation update 3758] KL=0.000003
+[allocation update 3759] KL=0.000006
+[allocation update 3760] KL=0.000008
+[allocation update 3761] KL=0.000008
+allocation=37570 map_episode=6940/7100 inner=01/05 seed=5944 return=49.1587 served=50 ratio=100.00%
+allocation=37580 map_episode=6940/7100 inner=02/05 seed=5944 return=49.1587 served=50 ratio=100.00%
+allocation=37590 map_episode=6940/7100 inner=03/05 seed=5944 return=49.1587 served=50 ratio=100.00%
+allocation=37600 map_episode=6940/7100 inner=04/05 seed=5944 return=49.1587 served=50 ratio=100.00%
+allocation=37610 map_episode=6940/7100 inner=05/05 seed=5944 return=49.1587 served=50 ratio=100.00%
+global=0694/710 map=10/10 map_episode=06940/7100 phase=joint_placement_allocation order=2-3-4-5-1 seed=5944 episode=001/1 allocation_return=49.1587 placement_return=49.1587 served=50 ratio=100.00% inner_episodes=50 converged=True allocation_training=True episodes_used=44550 allocation_entropy_coef=0.001000 placement_update=True placement_target=accepted
+[placement update 685] KL=0.015358
+[allocation update 3762] KL=0.000007
+[allocation update 3763] KL=0.000004
+[allocation update 3764] KL=0.000004
+[allocation update 3765] KL=0.000005
+[allocation update 3766] KL=0.000005
+allocation=37620 map_episode=6950/7100 inner=01/05 seed=2681 return=48.1785 served=49 ratio=98.00%
+allocation=37630 map_episode=6950/7100 inner=02/05 seed=2681 return=48.1785 served=49 ratio=98.00%
+allocation=37640 map_episode=6950/7100 inner=03/05 seed=2681 return=48.1785 served=49 ratio=98.00%
+allocation=37650 map_episode=6950/7100 inner=04/05 seed=2681 return=48.1785 served=49 ratio=98.00%
+allocation=37660 map_episode=6950/7100 inner=05/05 seed=2681 return=48.1785 served=49 ratio=98.00%
+global=0695/710 map=10/10 map_episode=06950/7100 phase=joint_placement_allocation order=2-3-4-5-1 seed=2681 episode=001/1 allocation_return=48.1785 placement_return=48.1785 served=49 ratio=98.00% inner_episodes=50 converged=True allocation_training=True episodes_used=44610 allocation_entropy_coef=0.001000 placement_update=True placement_target=accepted
+[placement update 686] KL=0.015286
+[allocation update 3767] KL=0.000001
+[allocation update 3768] KL=0.000000
+[allocation update 3769] KL=0.000001
+[allocation update 3770] KL=0.000001
+[allocation update 3771] KL=0.000001
+allocation=37670 map_episode=6960/7100 inner=01/05 seed=1373 return=48.2194 served=49 ratio=98.00%
+allocation=37680 map_episode=6960/7100 inner=02/05 seed=1373 return=48.2194 served=49 ratio=98.00%
+allocation=37690 map_episode=6960/7100 inner=03/05 seed=1373 return=48.2194 served=49 ratio=98.00%
+allocation=37700 map_episode=6960/7100 inner=04/05 seed=1373 return=48.2194 served=49 ratio=98.00%
+allocation=37710 map_episode=6960/7100 inner=05/05 seed=1373 return=48.2194 served=49 ratio=98.00%
+global=0696/710 map=10/10 map_episode=06960/7100 phase=joint_placement_allocation order=2-3-4-5-1 seed=1373 episode=001/1 allocation_return=48.2194 placement_return=48.2194 served=49 ratio=98.00% inner_episodes=50 converged=True allocation_training=True episodes_used=44670 allocation_entropy_coef=0.001000 placement_update=True placement_target=accepted
+[placement update 687] KL=0.011475
+[allocation update 3772] KL=0.000001
+[allocation update 3773] KL=0.000004
+[allocation update 3774] KL=0.000006
+[allocation update 3775] KL=0.000007
+[allocation update 3776] KL=0.000007
+allocation=37720 map_episode=6970/7100 inner=01/05 seed=5096 return=42.2300 served=43 ratio=86.00%
+allocation=37730 map_episode=6970/7100 inner=02/05 seed=5096 return=42.2300 served=43 ratio=86.00%
+allocation=37740 map_episode=6970/7100 inner=03/05 seed=5096 return=42.2300 served=43 ratio=86.00%
+allocation=37750 map_episode=6970/7100 inner=04/05 seed=5096 return=42.2300 served=43 ratio=86.00%
+allocation=37760 map_episode=6970/7100 inner=05/05 seed=5096 return=42.2300 served=43 ratio=86.00%
+global=0697/710 map=10/10 map_episode=06970/7100 phase=joint_placement_allocation order=2-3-4-5-1 seed=5096 episode=001/1 allocation_return=42.2300 placement_return=42.2300 served=43 ratio=86.00% inner_episodes=50 converged=True allocation_training=True episodes_used=44730 allocation_entropy_coef=0.001000 placement_update=True placement_target=accepted
+[placement update 688] KL=0.015238
+[allocation update 3777] KL=0.000010
+[allocation update 3778] KL=0.000019
+[allocation update 3779] KL=0.000017
+[allocation update 3780] KL=0.000015
+[allocation update 3781] KL=0.000013
+allocation=37770 map_episode=6980/7100 inner=01/05 seed=3912 return=43.1859 served=44 ratio=88.00%
+allocation=37780 map_episode=6980/7100 inner=02/05 seed=3912 return=43.1872 served=44 ratio=88.00%
+allocation=37790 map_episode=6980/7100 inner=03/05 seed=3912 return=43.1872 served=44 ratio=88.00%
+allocation=37800 map_episode=6980/7100 inner=04/05 seed=3912 return=43.1872 served=44 ratio=88.00%
+allocation=37810 map_episode=6980/7100 inner=05/05 seed=3912 return=43.1872 served=44 ratio=88.00%
+global=0698/710 map=10/10 map_episode=06980/7100 phase=joint_placement_allocation order=2-3-4-5-1 seed=3912 episode=001/1 allocation_return=43.1872 placement_return=43.1872 served=44 ratio=88.00% inner_episodes=50 converged=True allocation_training=True episodes_used=44790 allocation_entropy_coef=0.001000 placement_update=True placement_target=accepted
+[placement update 689] KL=0.014720
+[allocation update 3782] KL=0.000004
+[allocation update 3783] KL=0.000002
+[allocation update 3784] KL=0.000001
+[allocation update 3785] KL=0.000001
+[allocation update 3786] KL=0.000001
+allocation=37820 map_episode=6990/7100 inner=01/05 seed=5270 return=48.1774 served=49 ratio=98.00%
+allocation=37830 map_episode=6990/7100 inner=02/05 seed=5270 return=48.1774 served=49 ratio=98.00%
+allocation=37840 map_episode=6990/7100 inner=03/05 seed=5270 return=48.1774 served=49 ratio=98.00%
+allocation=37850 map_episode=6990/7100 inner=04/05 seed=5270 return=48.1774 served=49 ratio=98.00%
+allocation=37860 map_episode=6990/7100 inner=05/05 seed=5270 return=48.1774 served=49 ratio=98.00%
+global=0699/710 map=10/10 map_episode=06990/7100 phase=joint_placement_allocation order=2-3-4-5-1 seed=5270 episode=001/1 allocation_return=48.1774 placement_return=48.1774 served=49 ratio=98.00% inner_episodes=50 converged=True allocation_training=True episodes_used=44850 allocation_entropy_coef=0.001000 placement_update=True placement_target=accepted
+[placement update 690] KL=0.015480
+[allocation update 3787] KL=0.000001
+[allocation update 3788] KL=0.000001
+[allocation update 3789] KL=0.000001
+[allocation update 3790] KL=0.000001
+[allocation update 3791] KL=0.000001
+allocation=37870 map_episode=7000/7100 inner=01/05 seed=5259 return=48.2059 served=49 ratio=98.00%
+allocation=37880 map_episode=7000/7100 inner=02/05 seed=5259 return=48.2046 served=49 ratio=98.00%
+allocation=37890 map_episode=7000/7100 inner=03/05 seed=5259 return=48.2059 served=49 ratio=98.00%
+allocation=37900 map_episode=7000/7100 inner=04/05 seed=5259 return=48.2059 served=49 ratio=98.00%
+allocation=37910 map_episode=7000/7100 inner=05/05 seed=5259 return=48.2059 served=49 ratio=98.00%
+global=0700/710 map=10/10 map_episode=07000/7100 phase=joint_placement_allocation order=2-3-4-5-1 seed=5259 episode=001/1 allocation_return=48.2059 placement_return=48.2059 served=49 ratio=98.00% inner_episodes=50 converged=True allocation_training=True episodes_used=44910 allocation_entropy_coef=0.001000 placement_update=True placement_target=accepted
+validation global=0700 mean_served=48.50/50 perfect=3/10 best_phase=False best_global=False
+[placement update 691] KL=0.018572
+[allocation update 3792] KL=0.000003
+[allocation update 3793] KL=0.000010
+[allocation update 3794] KL=0.000011
+[allocation update 3795] KL=0.000007
+[allocation update 3796] KL=0.000005
+allocation=37920 map_episode=7010/7100 inner=01/05 seed=2605 return=47.1887 served=48 ratio=96.00%
+allocation=37930 map_episode=7010/7100 inner=02/05 seed=2605 return=47.1887 served=48 ratio=96.00%
+allocation=37940 map_episode=7010/7100 inner=03/05 seed=2605 return=47.1887 served=48 ratio=96.00%
+allocation=37950 map_episode=7010/7100 inner=04/05 seed=2605 return=47.1887 served=48 ratio=96.00%
+allocation=37960 map_episode=7010/7100 inner=05/05 seed=2605 return=47.1887 served=48 ratio=96.00%
+global=0701/710 map=10/10 map_episode=07010/7100 phase=joint_placement_allocation order=2-3-4-5-1 seed=2605 episode=001/1 allocation_return=47.1887 placement_return=47.1887 served=48 ratio=96.00% inner_episodes=50 converged=True allocation_training=True episodes_used=44970 allocation_entropy_coef=0.001000 placement_update=True placement_target=accepted
+[placement update 692] KL=0.020207
+[allocation update 3797] KL=0.000000
+[allocation update 3798] KL=0.000000
+[allocation update 3799] KL=0.000001
+[allocation update 3800] KL=0.000002
+[allocation update 3801] KL=0.000003
+allocation=37970 map_episode=7020/7100 inner=01/05 seed=6247 return=46.2250 served=47 ratio=94.00%
+allocation=37980 map_episode=7020/7100 inner=02/05 seed=6247 return=46.2250 served=47 ratio=94.00%
+allocation=37990 map_episode=7020/7100 inner=03/05 seed=6247 return=46.2250 served=47 ratio=94.00%
+allocation=38000 map_episode=7020/7100 inner=04/05 seed=6247 return=46.2250 served=47 ratio=94.00%
+allocation=38010 map_episode=7020/7100 inner=05/05 seed=6247 return=46.2250 served=47 ratio=94.00%
+global=0702/710 map=10/10 map_episode=07020/7100 phase=joint_placement_allocation order=2-3-4-5-1 seed=6247 episode=001/1 allocation_return=46.2250 placement_return=46.2250 served=47 ratio=94.00% inner_episodes=50 converged=True allocation_training=True episodes_used=45030 allocation_entropy_coef=0.001000 placement_update=True placement_target=accepted
+[placement update 693] KL=0.007589
+[allocation update 3802] KL=0.000002
+[allocation update 3803] KL=0.000002
+[allocation update 3804] KL=0.000003
+[allocation update 3805] KL=0.000003
+[allocation update 3806] KL=0.000004
+allocation=38020 map_episode=7030/7100 inner=01/05 seed=6344 return=48.1750 served=49 ratio=98.00%
+allocation=38030 map_episode=7030/7100 inner=02/05 seed=6344 return=48.1750 served=49 ratio=98.00%
+allocation=38040 map_episode=7030/7100 inner=03/05 seed=6344 return=48.1750 served=49 ratio=98.00%
+allocation=38050 map_episode=7030/7100 inner=04/05 seed=6344 return=48.1700 served=49 ratio=98.00%
+allocation=38060 map_episode=7030/7100 inner=05/05 seed=6344 return=48.1750 served=49 ratio=98.00%
+global=0703/710 map=10/10 map_episode=07030/7100 phase=joint_placement_allocation order=2-3-4-5-1 seed=6344 episode=001/1 allocation_return=48.1750 placement_return=48.1750 served=49 ratio=98.00% inner_episodes=50 converged=True allocation_training=True episodes_used=45090 allocation_entropy_coef=0.001000 placement_update=True placement_target=accepted
+[placement update 694] KL=0.008163
+[allocation update 3807] KL=0.000003
+[allocation update 3808] KL=0.000001
+[allocation update 3809] KL=0.000001
+[allocation update 3810] KL=0.000001
+[allocation update 3811] KL=0.000001
+allocation=38070 map_episode=7040/7100 inner=01/05 seed=4022 return=47.1737 served=48 ratio=96.00%
+allocation=38080 map_episode=7040/7100 inner=02/05 seed=4022 return=47.1737 served=48 ratio=96.00%
+allocation=38090 map_episode=7040/7100 inner=03/05 seed=4022 return=47.1737 served=48 ratio=96.00%
+allocation=38100 map_episode=7040/7100 inner=04/05 seed=4022 return=47.1737 served=48 ratio=96.00%
+allocation=38110 map_episode=7040/7100 inner=05/05 seed=4022 return=47.1737 served=48 ratio=96.00%
+global=0704/710 map=10/10 map_episode=07040/7100 phase=joint_placement_allocation order=2-3-4-5-1 seed=4022 episode=001/1 allocation_return=47.1737 placement_return=47.1737 served=48 ratio=96.00% inner_episodes=50 converged=True allocation_training=True episodes_used=45150 allocation_entropy_coef=0.001000 placement_update=True placement_target=accepted
+[placement update 695] KL=0.006126
+[allocation update 3812] KL=0.000000
+[allocation update 3813] KL=0.000000
+[allocation update 3814] KL=0.000000
+[allocation update 3815] KL=0.000001
+[allocation update 3816] KL=0.000001
+allocation=38120 map_episode=7050/7100 inner=01/05 seed=2705 return=49.1928 served=50 ratio=100.00%
+allocation=38130 map_episode=7050/7100 inner=02/05 seed=2705 return=49.1928 served=50 ratio=100.00%
+allocation=38140 map_episode=7050/7100 inner=03/05 seed=2705 return=49.1928 served=50 ratio=100.00%
+allocation=38150 map_episode=7050/7100 inner=04/05 seed=2705 return=49.1928 served=50 ratio=100.00%
+allocation=38160 map_episode=7050/7100 inner=05/05 seed=2705 return=49.1928 served=50 ratio=100.00%
+global=0705/710 map=10/10 map_episode=07050/7100 phase=joint_placement_allocation order=2-3-4-5-1 seed=2705 episode=001/1 allocation_return=49.1928 placement_return=49.1928 served=50 ratio=100.00% inner_episodes=50 converged=True allocation_training=True episodes_used=45210 allocation_entropy_coef=0.001000 placement_update=True placement_target=accepted
+[placement update 696] KL=0.012434
+[allocation update 3817] KL=0.000000
+[allocation update 3818] KL=0.000000
+[allocation update 3819] KL=0.000001
+[allocation update 3820] KL=0.000001
+[allocation update 3821] KL=0.000001
+allocation=38170 map_episode=7060/7100 inner=01/05 seed=1921 return=49.1935 served=50 ratio=100.00%
+allocation=38180 map_episode=7060/7100 inner=02/05 seed=1921 return=49.1935 served=50 ratio=100.00%
+allocation=38190 map_episode=7060/7100 inner=03/05 seed=1921 return=49.1935 served=50 ratio=100.00%
+allocation=38200 map_episode=7060/7100 inner=04/05 seed=1921 return=49.1935 served=50 ratio=100.00%
+allocation=38210 map_episode=7060/7100 inner=05/05 seed=1921 return=49.1935 served=50 ratio=100.00%
+global=0706/710 map=10/10 map_episode=07060/7100 phase=joint_placement_allocation order=2-3-4-5-1 seed=1921 episode=001/1 allocation_return=49.1935 placement_return=49.1935 served=50 ratio=100.00% inner_episodes=50 converged=True allocation_training=True episodes_used=45270 allocation_entropy_coef=0.001000 placement_update=True placement_target=accepted
+[placement update 697] KL=0.014059
+[allocation update 3822] KL=0.000001
+[allocation update 3823] KL=0.000002
+[allocation update 3824] KL=0.000002
+[allocation update 3825] KL=0.000001
+[allocation update 3826] KL=0.000001
+allocation=38220 map_episode=7070/7100 inner=01/05 seed=7148 return=44.2200 served=45 ratio=90.00%
+allocation=38230 map_episode=7070/7100 inner=02/05 seed=7148 return=44.2200 served=45 ratio=90.00%
+allocation=38240 map_episode=7070/7100 inner=03/05 seed=7148 return=44.2200 served=45 ratio=90.00%
+allocation=38250 map_episode=7070/7100 inner=04/05 seed=7148 return=44.2200 served=45 ratio=90.00%
+allocation=38260 map_episode=7070/7100 inner=05/05 seed=7148 return=44.2200 served=45 ratio=90.00%
+global=0707/710 map=10/10 map_episode=07070/7100 phase=joint_placement_allocation order=2-3-4-5-1 seed=7148 episode=001/1 allocation_return=44.2200 placement_return=44.2200 served=45 ratio=90.00% inner_episodes=50 converged=True allocation_training=True episodes_used=45330 allocation_entropy_coef=0.001000 placement_update=True placement_target=accepted
+[placement update 698] KL=0.017509
+[allocation update 3827] KL=0.000002
+[allocation update 3828] KL=0.000008
+[allocation update 3829] KL=0.000015
+[allocation update 3830] KL=0.000021
+[allocation update 3831] KL=0.000025
+[allocation update 3832] KL=0.000027
+[allocation update 3833] KL=0.000026
+[allocation update 3834] KL=0.000023
+[allocation update 3835] KL=0.000019
+[allocation update 3836] KL=0.000015
+allocation=38270 map_episode=7080/7100 inner=01/10 seed=751 return=49.1948 served=50 ratio=100.00%
+allocation=38280 map_episode=7080/7100 inner=02/10 seed=751 return=49.1948 served=50 ratio=100.00%
+allocation=38290 map_episode=7080/7100 inner=03/10 seed=751 return=49.1948 served=50 ratio=100.00%
+allocation=38300 map_episode=7080/7100 inner=04/10 seed=751 return=49.1935 served=50 ratio=100.00%
+allocation=38310 map_episode=7080/7100 inner=05/10 seed=751 return=49.1948 served=50 ratio=100.00%
+allocation=38320 map_episode=7080/7100 inner=06/10 seed=751 return=49.1948 served=50 ratio=100.00%
+allocation=38330 map_episode=7080/7100 inner=07/10 seed=751 return=49.1948 served=50 ratio=100.00%
+allocation=38340 map_episode=7080/7100 inner=08/10 seed=751 return=49.1948 served=50 ratio=100.00%
+allocation=38350 map_episode=7080/7100 inner=09/10 seed=751 return=49.1948 served=50 ratio=100.00%
+allocation=38360 map_episode=7080/7100 inner=10/10 seed=751 return=49.1948 served=50 ratio=100.00%
+global=0708/710 map=10/10 map_episode=07080/7100 phase=joint_placement_allocation order=2-3-4-5-1 seed=751 episode=001/1 allocation_return=49.1948 placement_return=49.1948 served=50 ratio=100.00% inner_episodes=100 converged=True allocation_training=True episodes_used=45440 allocation_entropy_coef=0.001000 placement_update=True placement_target=accepted
+[placement update 699] KL=0.023789
+[allocation update 3837] KL=0.000001
+[allocation update 3838] KL=0.000002
+[allocation update 3839] KL=0.000002
+[allocation update 3840] KL=0.000001
+[allocation update 3841] KL=0.000001
+allocation=38370 map_episode=7090/7100 inner=01/05 seed=1627 return=45.1374 served=46 ratio=92.00%
+allocation=38380 map_episode=7090/7100 inner=02/05 seed=1627 return=45.1374 served=46 ratio=92.00%
+allocation=38390 map_episode=7090/7100 inner=03/05 seed=1627 return=45.1374 served=46 ratio=92.00%
+allocation=38400 map_episode=7090/7100 inner=04/05 seed=1627 return=45.1374 served=46 ratio=92.00%
+allocation=38410 map_episode=7090/7100 inner=05/05 seed=1627 return=45.1374 served=46 ratio=92.00%
+global=0709/710 map=10/10 map_episode=07090/7100 phase=joint_placement_allocation order=2-3-4-5-1 seed=1627 episode=001/1 allocation_return=45.1374 placement_return=45.1374 served=46 ratio=92.00% inner_episodes=50 converged=True allocation_training=True episodes_used=45500 allocation_entropy_coef=0.001000 placement_update=True placement_target=accepted
+[placement update 700] KL=0.017183
+[allocation update 3842] KL=0.000002
+[allocation update 3843] KL=0.000003
+[allocation update 3844] KL=0.000003
+[allocation update 3845] KL=0.000003
+[allocation update 3846] KL=0.000002
+allocation=38420 map_episode=7100/7100 inner=01/05 seed=1011 return=47.2000 served=48 ratio=96.00%
+allocation=38430 map_episode=7100/7100 inner=02/05 seed=1011 return=47.2000 served=48 ratio=96.00%
+allocation=38440 map_episode=7100/7100 inner=03/05 seed=1011 return=47.2000 served=48 ratio=96.00%
+allocation=38450 map_episode=7100/7100 inner=04/05 seed=1011 return=47.2000 served=48 ratio=96.00%
+allocation=38460 map_episode=7100/7100 inner=05/05 seed=1011 return=47.2000 served=48 ratio=96.00%
+global=0710/710 map=10/10 map_episode=07100/7100 phase=joint_placement_allocation order=2-3-4-5-1 seed=1011 episode=001/1 allocation_return=47.2000 placement_return=47.2000 served=48 ratio=96.00% inner_episodes=50 converged=True allocation_training=True episodes_used=45560 allocation_entropy_coef=0.001000 placement_update=True placement_target=accepted
+validation global=0710 mean_served=49.20/50 perfect=5/10 best_phase=False best_global=False
+K-means validation h=250 theta=30 mean_return=23.105222
+K-means validation h=250 theta=35 mean_return=31.092500
+K-means validation h=250 theta=40 mean_return=37.563574
+K-means validation h=250 theta=45 mean_return=43.161741
+K-means validation h=250 theta=50 mean_return=47.471833
+K-means validation h=250 theta=55 mean_return=48.057704
+K-means validation h=250 theta=60 mean_return=47.358352
+K-means validation h=260 theta=30 mean_return=24.390204
+K-means validation h=260 theta=35 mean_return=32.764741
+K-means validation h=260 theta=40 mean_return=39.235815
+K-means validation h=260 theta=45 mean_return=44.039833
+K-means validation h=260 theta=50 mean_return=47.963407
+K-means validation h=260 theta=55 mean_return=47.459074
+K-means validation h=260 theta=60 mean_return=46.959000
+K-means validation h=270 theta=30 mean_return=25.870852
+K-means validation h=270 theta=35 mean_return=34.230204
+K-means validation h=270 theta=40 mean_return=40.313648
+K-means validation h=270 theta=45 mean_return=45.113593
+K-means validation h=270 theta=50 mean_return=47.962037
+K-means validation h=270 theta=55 mean_return=47.557463
+K-means validation h=270 theta=60 mean_return=46.159741
+K-means validation h=280 theta=30 mean_return=27.546796
+K-means validation h=280 theta=35 mean_return=35.109407
+K-means validation h=280 theta=40 mean_return=41.587148
+K-means validation h=280 theta=45 mean_return=46.195130
+K-means validation h=280 theta=50 mean_return=48.060556
+K-means validation h=280 theta=55 mean_return=47.356741
+K-means validation h=280 theta=60 mean_return=45.963000
+K-means validation h=290 theta=30 mean_return=29.517907
+K-means validation h=290 theta=35 mean_return=36.480926
+K-means validation h=290 theta=40 mean_return=42.367963
+K-means validation h=290 theta=45 mean_return=47.081000
+K-means validation h=290 theta=50 mean_return=47.959074
+K-means validation h=290 theta=55 mean_return=46.661370
+K-means validation h=290 theta=60 mean_return=45.263500
+K-means validation h=300 theta=30 mean_return=30.597963
+K-means validation h=300 theta=35 mean_return=37.759611
+K-means validation h=300 theta=40 mean_return=43.446907
+K-means validation h=300 theta=45 mean_return=47.572204
+K-means validation h=300 theta=50 mean_return=47.559204
+K-means validation h=300 theta=55 mean_return=46.161500
+K-means validation h=300 theta=60 mean_return=44.967370
+K-means+greedy test mean_return=47.347330 mean_served=48.08/50
+test best_global=660 mean_served=48.68/50 perfect=20/50
+Training complete. Outputs: C:\Users\Anh Nguyen\Desktop\Pareto-urban\training_outputs_pareto_urban_seed2027_710global

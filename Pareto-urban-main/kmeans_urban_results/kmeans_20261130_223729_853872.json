@@ -1,0 +1,909 @@
+{
+  "channel_model": "urban",
+  "urban_parameters": {
+    "environment": "urban",
+    "los_a": 9.61,
+    "los_b": 0.16,
+    "mean_excess_loss_db": [
+      1.0,
+      20.0
+    ],
+    "sigma_scale_db": [
+      10.39,
+      29.6
+    ],
+    "sigma_decay_per_degree": [
+      0.05,
+      0.03
+    ],
+    "excess_loss_fit_ghz": 2.0,
+    "state_order": [
+      "LoS",
+      "NLoS"
+    ]
+  },
+  "selection_channel_seeds": [
+    2027,
+    2029,
+    2031
+  ],
+  "assessment_channel_seeds": [
+    2028,
+    2030,
+    2032
+  ],
+  "selection_rule": "max mean common return, ties favor lower altitude then angle",
+  "maps": [
+    {
+      "map_seed": 214,
+      "xy_m": [
+        [
+          100.0,
+          300.0
+        ],
+        [
+          200.0,
+          900.0
+        ],
+        [
+          500.0,
+          400.0
+        ],
+        [
+          800.0,
+          700.0
+        ],
+        [
+          900.0,
+          200.0
+        ]
+      ],
+      "selection_trials": [
+        {
+          "height_m": 250.0,
+          "theta_deg": 30.0,
+          "mean_served": 21,
+          "served_pct": 42.0,
+          "mean_prbs": 46,
+          "mean_power_w": 2.100000000000002,
+          "mean_common_return": 20.72462962962963
+        },
+        {
+          "height_m": 250.0,
+          "theta_deg": 35.0,
+          "mean_served": 34,
+          "served_pct": 68.0,
+          "mean_prbs": 75.66666666666667,
+          "mean_power_w": 3.400000000000003,
+          "mean_common_return": 33.54975308641975
+        },
+        {
+          "height_m": 250.0,
+          "theta_deg": 40.0,
+          "mean_served": 39,
+          "served_pct": 78.0,
+          "mean_prbs": 103.66666666666667,
+          "mean_power_w": 3.900000000000003,
+          "mean_common_return": 38.42104938271605
+        },
+        {
+          "height_m": 250.0,
+          "theta_deg": 45.0,
+          "mean_served": 42,
+          "served_pct": 84.0,
+          "mean_prbs": 115,
+          "mean_power_w": 4.200000000000003,
+          "mean_common_return": 41.364074074074075
+        },
+        {
+          "height_m": 250.0,
+          "theta_deg": 50.0,
+          "mean_served": 48,
+          "served_pct": 96.0,
+          "mean_prbs": 133.33333333333334,
+          "mean_power_w": 4.800000000000004,
+          "mean_common_return": 47.26617283950617
+        },
+        {
+          "height_m": 250.0,
+          "theta_deg": 55.0,
+          "mean_served": 47.333333333333336,
+          "served_pct": 94.66666666666669,
+          "mean_prbs": 134.66666666666666,
+          "mean_power_w": 4.933333333333336,
+          "mean_common_return": 46.5879012345679
+        },
+        {
+          "height_m": 250.0,
+          "theta_deg": 60.0,
+          "mean_served": 46,
+          "served_pct": 92.0,
+          "mean_prbs": 135,
+          "mean_power_w": 4.66666666666667,
+          "mean_common_return": 45.266666666666666
+        },
+        {
+          "height_m": 260.0,
+          "theta_deg": 30.0,
+          "mean_served": 23,
+          "served_pct": 46.0,
+          "mean_prbs": 50,
+          "mean_power_w": 2.300000000000002,
+          "mean_common_return": 22.699814814814815
+        },
+        {
+          "height_m": 260.0,
+          "theta_deg": 35.0,
+          "mean_served": 34,
+          "served_pct": 68.0,
+          "mean_prbs": 78,
+          "mean_power_w": 3.400000000000003,
+          "mean_common_return": 33.54111111111111
+        },
+        {
+          "height_m": 260.0,
+          "theta_deg": 40.0,
+          "mean_served": 39,
+          "served_pct": 78.0,
+          "mean_prbs": 105,
+          "mean_power_w": 3.900000000000003,
+          "mean_common_return": 38.416111111111114
+        },
+        {
+          "height_m": 260.0,
+          "theta_deg": 45.0,
+          "mean_served": 43,
+          "served_pct": 86.0,
+          "mean_prbs": 120,
+          "mean_power_w": 4.300000000000003,
+          "mean_common_return": 42.340555555555554
+        },
+        {
+          "height_m": 260.0,
+          "theta_deg": 50.0,
+          "mean_served": 48.333333333333336,
+          "served_pct": 96.66666666666669,
+          "mean_prbs": 134,
+          "mean_power_w": 4.900000000000004,
+          "mean_common_return": 47.592037037037045
+        },
+        {
+          "height_m": 260.0,
+          "theta_deg": 55.0,
+          "mean_served": 46,
+          "served_pct": 92.0,
+          "mean_prbs": 135,
+          "mean_power_w": 4.800000000000003,
+          "mean_common_return": 45.26
+        },
+        {
+          "height_m": 260.0,
+          "theta_deg": 60.0,
+          "mean_served": 45.666666666666664,
+          "served_pct": 91.33333333333331,
+          "mean_prbs": 135,
+          "mean_power_w": 4.633333333333337,
+          "mean_common_return": 44.934999999999995
+        },
+        {
+          "height_m": 270.0,
+          "theta_deg": 30.0,
+          "mean_served": 27,
+          "served_pct": 54.0,
+          "mean_prbs": 56,
+          "mean_power_w": 2.7000000000000024,
+          "mean_common_return": 26.65759259259259
+        },
+        {
+          "height_m": 270.0,
+          "theta_deg": 35.0,
+          "mean_served": 34,
+          "served_pct": 68.0,
+          "mean_prbs": 80,
+          "mean_power_w": 3.400000000000003,
+          "mean_common_return": 33.5337037037037
+        },
+        {
+          "height_m": 270.0,
+          "theta_deg": 40.0,
+          "mean_served": 39,
+          "served_pct": 78.0,
+          "mean_prbs": 106.66666666666667,
+          "mean_power_w": 3.900000000000003,
+          "mean_common_return": 38.409938271604936
+        },
+        {
+          "height_m": 270.0,
+          "theta_deg": 45.0,
+          "mean_served": 44,
+          "served_pct": 88.0,
+          "mean_prbs": 125,
+          "mean_power_w": 4.400000000000004,
+          "mean_common_return": 43.31703703703704
+        },
+        {
+          "height_m": 270.0,
+          "theta_deg": 50.0,
+          "mean_served": 48,
+          "served_pct": 96.0,
+          "mean_prbs": 133.66666666666666,
+          "mean_power_w": 4.800000000000003,
+          "mean_common_return": 47.26493827160493
+        },
+        {
+          "height_m": 270.0,
+          "theta_deg": 55.0,
+          "mean_served": 47,
+          "served_pct": 94.0,
+          "mean_prbs": 135,
+          "mean_power_w": 4.733333333333337,
+          "mean_common_return": 46.263333333333335
+        },
+        {
+          "height_m": 270.0,
+          "theta_deg": 60.0,
+          "mean_served": 45,
+          "served_pct": 90.0,
+          "mean_prbs": 135,
+          "mean_power_w": 4.700000000000003,
+          "mean_common_return": 44.265
+        },
+        {
+          "height_m": 280.0,
+          "theta_deg": 30.0,
+          "mean_served": 29,
+          "served_pct": 58.0,
+          "mean_prbs": 59.666666666666664,
+          "mean_power_w": 2.9000000000000026,
+          "mean_common_return": 28.634012345679015
+        },
+        {
+          "height_m": 280.0,
+          "theta_deg": 35.0,
+          "mean_served": 35,
+          "served_pct": 70.0,
+          "mean_prbs": 87,
+          "mean_power_w": 3.5000000000000027,
+          "mean_common_return": 34.50277777777778
+        },
+        {
+          "height_m": 280.0,
+          "theta_deg": 40.0,
+          "mean_served": 40,
+          "served_pct": 80.0,
+          "mean_prbs": 110.66666666666667,
+          "mean_power_w": 4.0000000000000036,
+          "mean_common_return": 39.39012345679012
+        },
+        {
+          "height_m": 280.0,
+          "theta_deg": 45.0,
+          "mean_served": 46,
+          "served_pct": 92.0,
+          "mean_prbs": 129.66666666666666,
+          "mean_power_w": 4.600000000000003,
+          "mean_common_return": 45.28975308641976
+        },
+        {
+          "height_m": 280.0,
+          "theta_deg": 50.0,
+          "mean_served": 48,
+          "served_pct": 96.0,
+          "mean_prbs": 134,
+          "mean_power_w": 4.800000000000003,
+          "mean_common_return": 47.263703703703705
+        },
+        {
+          "height_m": 280.0,
+          "theta_deg": 55.0,
+          "mean_served": 46,
+          "served_pct": 92.0,
+          "mean_prbs": 135,
+          "mean_power_w": 4.6666666666666705,
+          "mean_common_return": 45.266666666666666
+        },
+        {
+          "height_m": 280.0,
+          "theta_deg": 60.0,
+          "mean_served": 44.666666666666664,
+          "served_pct": 89.33333333333331,
+          "mean_prbs": 135,
+          "mean_power_w": 4.600000000000003,
+          "mean_common_return": 43.93666666666667
+        },
+        {
+          "height_m": 290.0,
+          "theta_deg": 30.0,
+          "mean_served": 31,
+          "served_pct": 62.0,
+          "mean_prbs": 67,
+          "mean_power_w": 3.1000000000000023,
+          "mean_common_return": 30.596851851851852
+        },
+        {
+          "height_m": 290.0,
+          "theta_deg": 35.0,
+          "mean_served": 37,
+          "served_pct": 74.0,
+          "mean_prbs": 97,
+          "mean_power_w": 3.700000000000003,
+          "mean_common_return": 36.45574074074074
+        },
+        {
+          "height_m": 290.0,
+          "theta_deg": 40.0,
+          "mean_served": 41,
+          "served_pct": 82.0,
+          "mean_prbs": 114.66666666666667,
+          "mean_power_w": 4.100000000000003,
+          "mean_common_return": 40.37030864197531
+        },
+        {
+          "height_m": 290.0,
+          "theta_deg": 45.0,
+          "mean_served": 48,
+          "served_pct": 96.0,
+          "mean_prbs": 133.33333333333334,
+          "mean_power_w": 4.800000000000004,
+          "mean_common_return": 47.26617283950617
+        },
+        {
+          "height_m": 290.0,
+          "theta_deg": 50.0,
+          "mean_served": 48,
+          "served_pct": 96.0,
+          "mean_prbs": 134.66666666666666,
+          "mean_power_w": 4.800000000000003,
+          "mean_common_return": 47.261234567901234
+        },
+        {
+          "height_m": 290.0,
+          "theta_deg": 55.0,
+          "mean_served": 45.333333333333336,
+          "served_pct": 90.66666666666669,
+          "mean_prbs": 135,
+          "mean_power_w": 4.56666666666667,
+          "mean_common_return": 44.605000000000004
+        },
+        {
+          "height_m": 290.0,
+          "theta_deg": 60.0,
+          "mean_served": 44,
+          "served_pct": 88.0,
+          "mean_prbs": 135,
+          "mean_power_w": 4.5000000000000036,
+          "mean_common_return": 43.275
+        },
+        {
+          "height_m": 300.0,
+          "theta_deg": 30.0,
+          "mean_served": 34,
+          "served_pct": 68.0,
+          "mean_prbs": 76.33333333333333,
+          "mean_power_w": 3.400000000000003,
+          "mean_common_return": 33.547283950617285
+        },
+        {
+          "height_m": 300.0,
+          "theta_deg": 35.0,
+          "mean_served": 39,
+          "served_pct": 78.0,
+          "mean_prbs": 104.66666666666667,
+          "mean_power_w": 3.900000000000003,
+          "mean_common_return": 38.41734567901234
+        },
+        {
+          "height_m": 300.0,
+          "theta_deg": 40.0,
+          "mean_served": 42,
+          "served_pct": 84.0,
+          "mean_prbs": 116.33333333333333,
+          "mean_power_w": 4.200000000000003,
+          "mean_common_return": 41.35913580246913
+        },
+        {
+          "height_m": 300.0,
+          "theta_deg": 45.0,
+          "mean_served": 48.666666666666664,
+          "served_pct": 97.33333333333331,
+          "mean_prbs": 134.66666666666666,
+          "mean_power_w": 5.033333333333337,
+          "mean_common_return": 47.916234567901235
+        },
+        {
+          "height_m": 300.0,
+          "theta_deg": 50.0,
+          "mean_served": 47.333333333333336,
+          "served_pct": 94.66666666666669,
+          "mean_prbs": 135,
+          "mean_power_w": 4.733333333333337,
+          "mean_common_return": 46.59666666666667
+        },
+        {
+          "height_m": 300.0,
+          "theta_deg": 55.0,
+          "mean_served": 45,
+          "served_pct": 90.0,
+          "mean_prbs": 135,
+          "mean_power_w": 4.533333333333337,
+          "mean_common_return": 44.27333333333333
+        },
+        {
+          "height_m": 300.0,
+          "theta_deg": 60.0,
+          "mean_served": 44.333333333333336,
+          "served_pct": 88.66666666666669,
+          "mean_prbs": 135,
+          "mean_power_w": 4.5000000000000036,
+          "mean_common_return": 43.608333333333334
+        }
+      ],
+      "height_m": 300.0,
+      "theta_deg": 45.0,
+      "assessment": [
+        {
+          "channel_seed": 2028,
+          "served": 48,
+          "prbs": 134,
+          "power_w": 4.800000000000004
+        },
+        {
+          "channel_seed": 2030,
+          "served": 49,
+          "prbs": 135,
+          "power_w": 5.100000000000003
+        },
+        {
+          "channel_seed": 2032,
+          "served": 47,
+          "prbs": 133,
+          "power_w": 4.800000000000003
+        }
+      ],
+      "mean_served": 48,
+      "served_pct": 96.0,
+      "mean_prbs": 134,
+      "mean_power_w": 4.900000000000004,
+      "mean_common_return": 47.25870370370371
+    },
+    {
+      "map_seed": 215,
+      "xy_m": [
+        [
+          300.0,
+          700.0
+        ],
+        [
+          700.0,
+          100.0
+        ],
+        [
+          800.0,
+          500.0
+        ],
+        [
+          900.0,
+          800.0
+        ],
+        [
+          200.0,
+          200.0
+        ]
+      ],
+      "selection_trials": [
+        {
+          "height_m": 250.0,
+          "theta_deg": 30.0,
+          "mean_served": 26,
+          "served_pct": 52.0,
+          "mean_prbs": 53,
+          "mean_power_w": 2.6000000000000023,
+          "mean_common_return": 25.673703703703705
+        },
+        {
+          "height_m": 250.0,
+          "theta_deg": 35.0,
+          "mean_served": 32,
+          "served_pct": 64.0,
+          "mean_prbs": 70,
+          "mean_power_w": 3.200000000000003,
+          "mean_common_return": 31.58074074074074
+        },
+        {
+          "height_m": 250.0,
+          "theta_deg": 40.0,
+          "mean_served": 39,
+          "served_pct": 78.0,
+          "mean_prbs": 98,
+          "mean_power_w": 3.900000000000003,
+          "mean_common_return": 38.44203703703704
+        },
+        {
+          "height_m": 250.0,
+          "theta_deg": 45.0,
+          "mean_served": 44,
+          "served_pct": 88.0,
+          "mean_prbs": 115,
+          "mean_power_w": 4.400000000000004,
+          "mean_common_return": 43.35407407407408
+        },
+        {
+          "height_m": 250.0,
+          "theta_deg": 50.0,
+          "mean_served": 47,
+          "served_pct": 94.0,
+          "mean_prbs": 127,
+          "mean_power_w": 4.700000000000004,
+          "mean_common_return": 46.29462962962963
+        },
+        {
+          "height_m": 250.0,
+          "theta_deg": 55.0,
+          "mean_served": 49,
+          "served_pct": 98.0,
+          "mean_prbs": 134.33333333333334,
+          "mean_power_w": 4.900000000000004,
+          "mean_common_return": 48.257469135802474
+        },
+        {
+          "height_m": 250.0,
+          "theta_deg": 60.0,
+          "mean_served": 48.666666666666664,
+          "served_pct": 97.33333333333331,
+          "mean_prbs": 134.66666666666666,
+          "mean_power_w": 4.866666666666671,
+          "mean_common_return": 47.92456790123457
+        },
+        {
+          "height_m": 260.0,
+          "theta_deg": 30.0,
+          "mean_served": 26,
+          "served_pct": 52.0,
+          "mean_prbs": 53,
+          "mean_power_w": 2.6000000000000023,
+          "mean_common_return": 25.673703703703705
+        },
+        {
+          "height_m": 260.0,
+          "theta_deg": 35.0,
+          "mean_served": 34,
+          "served_pct": 68.0,
+          "mean_prbs": 77,
+          "mean_power_w": 3.400000000000003,
+          "mean_common_return": 33.54481481481481
+        },
+        {
+          "height_m": 260.0,
+          "theta_deg": 40.0,
+          "mean_served": 41,
+          "served_pct": 82.0,
+          "mean_prbs": 103,
+          "mean_power_w": 4.100000000000003,
+          "mean_common_return": 40.41351851851852
+        },
+        {
+          "height_m": 260.0,
+          "theta_deg": 45.0,
+          "mean_served": 44,
+          "served_pct": 88.0,
+          "mean_prbs": 116.33333333333333,
+          "mean_power_w": 4.400000000000004,
+          "mean_common_return": 43.349135802469135
+        },
+        {
+          "height_m": 260.0,
+          "theta_deg": 50.0,
+          "mean_served": 49,
+          "served_pct": 98.0,
+          "mean_prbs": 132.33333333333334,
+          "mean_power_w": 4.900000000000004,
+          "mean_common_return": 48.26487654320988
+        },
+        {
+          "height_m": 260.0,
+          "theta_deg": 55.0,
+          "mean_served": 49,
+          "served_pct": 98.0,
+          "mean_prbs": 134.33333333333334,
+          "mean_power_w": 4.933333333333337,
+          "mean_common_return": 48.2558024691358
+        },
+        {
+          "height_m": 260.0,
+          "theta_deg": 60.0,
+          "mean_served": 48.333333333333336,
+          "served_pct": 96.66666666666669,
+          "mean_prbs": 134.66666666666666,
+          "mean_power_w": 4.86666666666667,
+          "mean_common_return": 47.59123456790124
+        },
+        {
+          "height_m": 270.0,
+          "theta_deg": 30.0,
+          "mean_served": 26,
+          "served_pct": 52.0,
+          "mean_prbs": 53,
+          "mean_power_w": 2.6000000000000023,
+          "mean_common_return": 25.673703703703705
+        },
+        {
+          "height_m": 270.0,
+          "theta_deg": 35.0,
+          "mean_served": 35,
+          "served_pct": 70.0,
+          "mean_prbs": 82.33333333333333,
+          "mean_power_w": 3.500000000000003,
+          "mean_common_return": 34.52006172839506
+        },
+        {
+          "height_m": 270.0,
+          "theta_deg": 40.0,
+          "mean_served": 41,
+          "served_pct": 82.0,
+          "mean_prbs": 103.66666666666667,
+          "mean_power_w": 4.100000000000003,
+          "mean_common_return": 40.41104938271605
+        },
+        {
+          "height_m": 270.0,
+          "theta_deg": 45.0,
+          "mean_served": 44,
+          "served_pct": 88.0,
+          "mean_prbs": 117.66666666666667,
+          "mean_power_w": 4.400000000000004,
+          "mean_common_return": 43.3441975308642
+        },
+        {
+          "height_m": 270.0,
+          "theta_deg": 50.0,
+          "mean_served": 49,
+          "served_pct": 98.0,
+          "mean_prbs": 132.66666666666666,
+          "mean_power_w": 4.900000000000004,
+          "mean_common_return": 48.263641975308644
+        },
+        {
+          "height_m": 270.0,
+          "theta_deg": 55.0,
+          "mean_served": 49,
+          "served_pct": 98.0,
+          "mean_prbs": 134.66666666666666,
+          "mean_power_w": 4.933333333333337,
+          "mean_common_return": 48.254567901234566
+        },
+        {
+          "height_m": 270.0,
+          "theta_deg": 60.0,
+          "mean_served": 47.333333333333336,
+          "served_pct": 94.66666666666669,
+          "mean_prbs": 134.33333333333334,
+          "mean_power_w": 4.733333333333337,
+          "mean_common_return": 46.59913580246914
+        },
+        {
+          "height_m": 280.0,
+          "theta_deg": 30.0,
+          "mean_served": 28,
+          "served_pct": 56.0,
+          "mean_prbs": 60,
+          "mean_power_w": 2.8000000000000025,
+          "mean_common_return": 27.637777777777778
+        },
+        {
+          "height_m": 280.0,
+          "theta_deg": 35.0,
+          "mean_served": 36,
+          "served_pct": 72.0,
+          "mean_prbs": 89.66666666666667,
+          "mean_power_w": 3.600000000000003,
+          "mean_common_return": 35.4879012345679
+        },
+        {
+          "height_m": 280.0,
+          "theta_deg": 40.0,
+          "mean_served": 43,
+          "served_pct": 86.0,
+          "mean_prbs": 112,
+          "mean_power_w": 4.300000000000003,
+          "mean_common_return": 42.37018518518518
+        },
+        {
+          "height_m": 280.0,
+          "theta_deg": 45.0,
+          "mean_served": 45,
+          "served_pct": 90.0,
+          "mean_prbs": 123.33333333333333,
+          "mean_power_w": 4.5000000000000036,
+          "mean_common_return": 44.31820987654321
+        },
+        {
+          "height_m": 280.0,
+          "theta_deg": 50.0,
+          "mean_served": 49,
+          "served_pct": 98.0,
+          "mean_prbs": 134,
+          "mean_power_w": 4.900000000000004,
+          "mean_common_return": 48.25870370370371
+        },
+        {
+          "height_m": 280.0,
+          "theta_deg": 55.0,
+          "mean_served": 48.666666666666664,
+          "served_pct": 97.33333333333331,
+          "mean_prbs": 135,
+          "mean_power_w": 5.0000000000000036,
+          "mean_common_return": 47.916666666666664
+        },
+        {
+          "height_m": 280.0,
+          "theta_deg": 60.0,
+          "mean_served": 47,
+          "served_pct": 94.0,
+          "mean_prbs": 134.66666666666666,
+          "mean_power_w": 4.76666666666667,
+          "mean_common_return": 46.2629012345679
+        },
+        {
+          "height_m": 290.0,
+          "theta_deg": 30.0,
+          "mean_served": 32,
+          "served_pct": 64.0,
+          "mean_prbs": 68.66666666666667,
+          "mean_power_w": 3.200000000000003,
+          "mean_common_return": 31.58567901234568
+        },
+        {
+          "height_m": 290.0,
+          "theta_deg": 35.0,
+          "mean_served": 38,
+          "served_pct": 76.0,
+          "mean_prbs": 96,
+          "mean_power_w": 3.8000000000000034,
+          "mean_common_return": 37.45444444444445
+        },
+        {
+          "height_m": 290.0,
+          "theta_deg": 40.0,
+          "mean_served": 44,
+          "served_pct": 88.0,
+          "mean_prbs": 115.66666666666667,
+          "mean_power_w": 4.400000000000004,
+          "mean_common_return": 43.351604938271606
+        },
+        {
+          "height_m": 290.0,
+          "theta_deg": 45.0,
+          "mean_served": 45,
+          "served_pct": 90.0,
+          "mean_prbs": 123.33333333333333,
+          "mean_power_w": 4.5000000000000036,
+          "mean_common_return": 44.31820987654321
+        },
+        {
+          "height_m": 290.0,
+          "theta_deg": 50.0,
+          "mean_served": 49,
+          "served_pct": 98.0,
+          "mean_prbs": 134.66666666666666,
+          "mean_power_w": 4.900000000000004,
+          "mean_common_return": 48.25623456790124
+        },
+        {
+          "height_m": 290.0,
+          "theta_deg": 55.0,
+          "mean_served": 47.666666666666664,
+          "served_pct": 95.33333333333331,
+          "mean_prbs": 134.33333333333334,
+          "mean_power_w": 4.76666666666667,
+          "mean_common_return": 46.9308024691358
+        },
+        {
+          "height_m": 290.0,
+          "theta_deg": 60.0,
+          "mean_served": 46.333333333333336,
+          "served_pct": 92.66666666666669,
+          "mean_prbs": 134.66666666666666,
+          "mean_power_w": 4.700000000000003,
+          "mean_common_return": 45.59956790123457
+        },
+        {
+          "height_m": 300.0,
+          "theta_deg": 30.0,
+          "mean_served": 32,
+          "served_pct": 64.0,
+          "mean_prbs": 70.33333333333333,
+          "mean_power_w": 3.200000000000003,
+          "mean_common_return": 31.579506172839505
+        },
+        {
+          "height_m": 300.0,
+          "theta_deg": 35.0,
+          "mean_served": 39,
+          "served_pct": 78.0,
+          "mean_prbs": 98.33333333333333,
+          "mean_power_w": 3.900000000000003,
+          "mean_common_return": 38.440802469135804
+        },
+        {
+          "height_m": 300.0,
+          "theta_deg": 40.0,
+          "mean_served": 44,
+          "served_pct": 88.0,
+          "mean_prbs": 117.33333333333333,
+          "mean_power_w": 4.400000000000004,
+          "mean_common_return": 43.345432098765436
+        },
+        {
+          "height_m": 300.0,
+          "theta_deg": 45.0,
+          "mean_served": 48,
+          "served_pct": 96.0,
+          "mean_prbs": 129,
+          "mean_power_w": 4.800000000000003,
+          "mean_common_return": 47.282222222222224
+        },
+        {
+          "height_m": 300.0,
+          "theta_deg": 50.0,
+          "mean_served": 48.666666666666664,
+          "served_pct": 97.33333333333331,
+          "mean_prbs": 134.33333333333334,
+          "mean_power_w": 4.866666666666671,
+          "mean_common_return": 47.9258024691358
+        },
+        {
+          "height_m": 300.0,
+          "theta_deg": 55.0,
+          "mean_served": 47.333333333333336,
+          "served_pct": 94.66666666666669,
+          "mean_prbs": 134.66666666666666,
+          "mean_power_w": 4.833333333333337,
+          "mean_common_return": 46.592901234567904
+        },
+        {
+          "height_m": 300.0,
+          "theta_deg": 60.0,
+          "mean_served": 46,
+          "served_pct": 92.0,
+          "mean_prbs": 135,
+          "mean_power_w": 4.600000000000003,
+          "mean_common_return": 45.27
+        }
+      ],
+      "height_m": 260.0,
+      "theta_deg": 50.0,
+      "assessment": [
+        {
+          "channel_seed": 2028,
+          "served": 49,
+          "prbs": 133,
+          "power_w": 4.900000000000004
+        },
+        {
+          "channel_seed": 2030,
+          "served": 49,
+          "prbs": 132,
+          "power_w": 4.900000000000004
+        },
+        {
+          "channel_seed": 2032,
+          "served": 49,
+          "prbs": 134,
+          "power_w": 4.900000000000004
+        }
+      ],
+      "mean_served": 49,
+      "served_pct": 98.0,
+      "mean_prbs": 133,
+      "mean_power_w": 4.900000000000004,
+      "mean_common_return": 48.26240740740741
+    }
+  ],
+  "summary": {
+    "mean_served": 48.5,
+    "served_pct": 97.0,
+    "mean_prbs": 133.5,
+    "mean_power_w": 4.900000000000004,
+    "mean_common_return": 47.760555555555555
+  }
+}

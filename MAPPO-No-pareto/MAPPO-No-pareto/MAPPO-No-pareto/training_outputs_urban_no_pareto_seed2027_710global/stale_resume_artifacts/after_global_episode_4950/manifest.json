@@ -1,0 +1,12 @@
+{
+  "resume_checkpoint": "C:\\Users\\user0\\UAV\\MAPPO-No-pareto\\MAPPO-No-pareto\\training_outputs_urban_no_pareto_seed2027_710global\\checkpoints\\latest_resume.pt",
+  "completed_global_episode": 4950,
+  "archived_paths": [
+    "best_joint_placement_allocation_validation_summary.json",
+    "best_validation_summary.json",
+    "checkpoints\\latest_inner_best_model.pt",
+    "global_episode_mean_reward.png",
+    "latest_inner_best_summary.json",
+    "validation_episode_sum_reward_by_seed.png"
+  ]
+}

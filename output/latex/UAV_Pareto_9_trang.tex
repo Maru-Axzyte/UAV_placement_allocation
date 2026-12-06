@@ -1,0 +1,392 @@
+% !TeX program = pdflatex
+\documentclass[runningheads,a4paper,orivec]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,tabularx}
+
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1em}
+\hypersetup{pdftitle={Pareto-Masked Multi-Agent Learning for Resource Allocation in UAV Networks},
+  pdfauthor={Hong-Anh Nguyen, Huu-Tuan-Khanh Tran, Kim-Hoan Do, Tai-Hung Nguyen}}
+
+\newcommand{\servedOurs}{97.08}
+\newcommand{\servedFixMask}{97.48}
+\newcommand{\servedFixGreedy}{96.19}
+\newcommand{\servedMCGreedy}{97.05}
+\newcommand{\servedMCMask}{97.84}
+\newcommand{\wallOurs}{0.427}
+\newcommand{\wallFixMask}{0.318}
+\newcommand{\wallMCGreedy}{1.900}
+\newcommand{\speedupMC}{4.45}
+
+\begin{document}
+\title{Pareto-Masked Multi-Agent Learning for Resource Allocation in UAV Networks}
+\titlerunning{Pareto-Masked Learning for UAV Resource Allocation}
+\author{Hong-Anh~Nguyen\inst{1} \and Huu-Tuan-Khanh~Tran\inst{2} \and
+Kim-Hoan~Do\inst{3} \and Tai-Hung~Nguyen\inst{2}}
+\authorrunning{H.-A. Nguyen et al.}
+\institute{School of Information and Communication Technology, Hanoi University of Science and Technology, Hanoi, Vietnam \and
+School of Electrical and Electronic Engineering, Hanoi University of Science and Technology, Hanoi, Vietnam \and
+Universit\'e Paris-Saclay, France}
+\maketitle
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+
+\begin{abstract}
+We use Pareto masking in multi-agent reinforcement learning for downlink resource allocation in unmanned aerial vehicle (UAV) networks. The mask removes dominated bandwidth--power pairs among bids that meet the same link's rate requirement. We prove that it preserves the optimal allocation value for fixed UAV configurations and link gains. After configuration, the policy uses observed gains to assign users and allocate resources in one pass. On 50 urban maps with five UAVs, 50 users, and five channel draws per map, the masked allocator served \servedFixMask\% of users across three seeds at fixed K-means placements, compared with \servedFixGreedy\% for greedy allocation. With learned positions, altitudes, and antenna half-angles, it served \servedOurs\% in \wallOurs~s per map, versus \servedMCGreedy\% in \wallMCGreedy~s for K-means search with greedy allocation on the same single-threaded setup.
+
+\keywords{UAV-assisted networks \and multi-agent reinforcement learning \and Pareto action masking \and UAV placement \and resource allocation}
+\end{abstract}
+
+\section{Introduction}
+Unmanned aerial vehicles (UAVs) can provide wireless access where terrestrial infrastructure is unavailable. Higher altitudes can improve line-of-sight (LoS) probability in cities while lengthening the propagation path~\cite{alhourani2014}. Wider beams expand coverage at the cost of antenna gain. Both choices affect which users can meet their rate requirements within the available bandwidth and power.
+
+Previous work optimized UAV position and altitude for coverage~\cite{alhourani2014,alzenad2017} and jointly selected geometry and radio resources~\cite{he2018,yang2018}. With multiple UAVs, overlapping footprints also require user association. Prior methods used greedy placement followed by learned association and allocation~\cite{song2025}, optimized placement and uplink resources within clusters~\cite{ahmed2026}, or combined trajectory planning with beamforming or power control~\cite{wang2026,wu2026}.
+
+Evaluating placements under uncertain blockage can require repeated allocations on simulated channels. Even at five fixed sites, 42 altitude--angle pairs per UAV yield $42^5\approx1.31\times10^8$ fleet configurations. We amortize this search~\cite{amos2023} by learning to select one configuration per UAV from a new user map.
+
+Invalid-action masking excludes infeasible bids~\cite{huang2022,rizvi2025}. Feasible bids can also be dominated. We use multiple-choice knapsack dominance~\cite{sinha1979} to retain at most one power level per resource-block count on each link and prove preservation of the optimal allocation value. We integrate the mask into a two-phase policy with a single allocation pass and control for placement or allocator in experiments on urban blockage and shadowing.
+
+\section{System Model and Problem Formulation}
+\subsection{Geometry and Achievable Rate}
+On map $\mathcal M$, each ground user (UE) $k\in\mathcal K=\{1,\ldots,K\}$ has position $(x_k,y_k,0)$ and demand $R_k^{\rm req}$. Each UAV $u\in\mathcal U=\{1,\ldots,U\}$ selects $q_u=(x_u,y_u,h_u,\theta_u)\in\mathcal Q=\mathcal X\times\mathcal Y\times\mathcal H\times\Theta$, with altitude $h_u$ and half-angle $\theta_u$ from the downward vertical. Horizontal distance, link distance, and coverage radius are
+\begin{equation}
+ \delta_k^u=\sqrt{(x_u-x_k)^2+(y_u-y_k)^2},\quad
+ d_k^u=\sqrt{(\delta_k^u)^2+h_u^2},\quad r_u=h_u\tan\theta_u .
+ \label{eq:geometry}
+\end{equation}
+Let $c_k^u=\mathbb I\{\delta_k^u\le r_u\}$ indicate coverage. Within the cone, uniform radiation with efficiency $\eta_{\rm ant}$ gives gain $G_u=2\eta_{\rm ant}/(1-\cos\theta_u)$. For an isotropic receiver, the urban channel combines Friis propagation~\cite[Sects.~2.6, 2.9 and 2.17]{balanis2016}, blockage, and log-normal shadowing. With light speed $c_0$ and carrier frequency $f_c$, the covered-link gain is
+\[
+g_k^u=G_u\left(\frac{c_0}{4\pi f_c d_k^u}\right)^2
+10^{-[\mu_\xi+\sigma_\xi(\beta)Z_k^i]/10},\qquad
+\sigma_\xi(\beta)=\sigma_\xi^0 e^{-\lambda_\xi\beta}.
+\]
+This uses $\alpha=2$, so the reference distance $d_0$ cancels. Gain is zero outside the cone. We omit fast fading.
+
+For each site $i$ and UE $k$, a channel realization fixes independent draws $V_k^i\sim\mathrm{Unif}(0,1)$ and $Z_k^i\sim\mathcal N(0,1)$ across configurations and bids. At elevation $\beta=(180/\pi)\operatorname{atan2}(h_u,\delta_k^u)$, the state $\xi$ is LoS if $V_k^i<[1+a\exp\{-b(\beta-a)\}]^{-1}$ and non-line-of-sight (NLoS) otherwise, with $(a,b)=(9.61,0.16)$~\cite{alhourani2014}. The urban triples $(\mu_\xi,\sigma_\xi^0,\lambda_\xi)$ are $(1,10.39,0.05)$ and $(20,29.6,0.03)$, respectively~\cite[Table~II]{alhourani2014urban}. Mean excess loss and shadowing standard deviation are in dB, and $\lambda_\xi$ is in inverse degrees.
+
+Each physical resource block (PRB) serves at most one link, eliminating inter-UAV interference. With power $p_k^u$ spread equally over $n_k^u>0$ PRBs of bandwidth $W_0$, we use the Gaussian-channel bound~\cite{shannon1948}
+\[
+R_k^u=n_k^uW_0\log_2(1+\gamma_k^u),\quad
+\gamma_k^u=\frac{p_k^u g_k^u}{n_k^u N_0},\quad N_0=k_{\rm B}T_0W_0\,10^{F_{\rm dB}/10}.
+\]
+Here $\gamma_k^u$ is the signal-to-noise ratio, $k_{\rm B}$ the Boltzmann constant, $T_0$ the noise temperature, and $F_{\rm dB}$ the noise figure. Unallocated links have zero rate.
+
+\subsection{Two-Stage Placement and Allocation}
+Given $\mathcal M$, the fleet chooses $\bm q$ before observing $\bm g=(g_k^u)$. It then selects $\bm z=(\bm\pi,\bm\varphi,\bm n,\bm p)$, where $\pi_k$ indicates service and $\varphi_k^u$ identifies the serving UAV. We penalize PRB and power use relative to UAV budgets $(N^u,\overline P^u)$ with weights $\omega_n,\omega_p\ge0$.
+\begin{equation}
+ J(\bm z)=\sum_k\pi_k-\sum_{u,k}
+ \left(\omega_n\frac{n_k^u}{N^u}+\omega_p\frac{p_k^u}{\overline P^u}\right).
+ \label{eq:objective}
+\end{equation}
+Constraints apply to all relevant indices, with $u\ne v$ in (C12).
+{\allowdisplaybreaks\setlength{\jot}{1pt}
+\begin{alignat*}{2}
+ \text{(C1)}\;&\textstyle\sum_u\varphi_k^u=\pi_k &\qquad \text{(C9)}\;&\textstyle\sum_k n_k^u\le N^u \\
+ \text{(C2)}\;&\varphi_k^u\le n_k^u\le\overline n^u\varphi_k^u &\qquad \text{(C10)}\;&q_u\in\mathcal Q \\
+ \text{(C3)}\;&\underline p^u\varphi_k^u\le p_k^u\le\overline p^u\varphi_k^u &\qquad \text{(C11)}\;&p_k^u\in\{0\}\cup\mathcal P^u \\
+ \text{(C4)}\;&\textstyle\sum_k p_k^u\le\overline P^u &\qquad \text{(C12)}\;&(x_u,y_u,h_u)\ne(x_v,y_v,h_v) \\
+ \text{(C5)}\;&R_k^u\ge\varphi_k^u R_k^{\rm req} &\qquad \text{(C13)}\;&\pi_k\in\{0,1\} \\
+ \text{(C6)}\;&\theta_{\min}\le\theta_u\le\theta_{\max} &\qquad \text{(C14)}\;&\varphi_k^u\in\{0,1\} \\
+ \text{(C7)}\;&h_{\min}\le h_u\le h_{\max} &\qquad \text{(C15)}\;&n_k^u\in\mathbb Z_{\ge0} \\
+ \text{(C8)}\;&\delta_k^u\le r_u+M(1-\varphi_k^u) &\qquad \text{(C9s)}\;&\textstyle\sum_{u,k}n_k^u\le N_{\rm tot}.
+\end{alignat*}}%
+Here $\mathcal P^u$ lists positive power levels and $M$ is the area diagonal. The shared pool (C9s) makes (C9) redundant for $N^u=N_{\rm tot}$. Constraints (C6), (C7), (C10), and (C12) define $\mathcal Q_{\rm fleet}$. The rest define feasible allocations $\mathcal Z(\bm q,\bm g)$. Placement maximizes the expected value of the best feasible allocation.
+
+\begin{align}
+ V_{\mathrm{F}}^\star(\bm q,\bm g)
+ &=\max_{\bm z\in\mathcal Z(\bm q,\bm g)} J(\bm z),\label{eq:recourse}\\
+ \bm q^\star(\mathcal M)
+ &\in\arg\max_{\bm q\in\mathcal Q_{\rm fleet}}
+ \mathbb E_{\bm g\mid\mathcal M,\bm q}
+ \bigl[V_{\mathrm{F}}^\star(\bm q,\bm g)\bigr].\label{eq:placement_problem}
+\end{align}
+The full allocation problem~\eqref{eq:recourse} belongs to the NP-hard class of multiple-choice multidimensional knapsack problems~\cite[Sect.~9.8]{kellerer2004}. We approximate~\eqref{eq:placement_problem} using returns from the learned allocator. Write $S=\sum_k\pi_k$, $N_{\rm used}=\sum_{u,k}n_k^u$, and $P=\sum_{u,k}p_k^u$. In our experiments the penalty is at most $\omega_n+U\omega_p=1$, so increasing $S$ cannot lower $J$.
+
+\section{Proposed Method}\label{sec:method}
+We adapt multi-agent proximal policy optimization (MAPPO)~\cite{yu2022} to train placement and allocation actors for each UAV. After placement, the UAVs bid for users in one pass and a shared controller resolves competing bids.
+
+\subsection{Placement Phase}
+\textbf{Agents and actions.} Each UAV selects one configuration per map. On map $m$ (zero-indexed within each batch or evaluation set), the UAV at rank $j$ is $\varpi_m(j)=1+((j-1-m)\bmod U)$. Each selection masks the position $(x_u,y_u,h_u)$ at every antenna angle.
+
+\textbf{Observations and policy.} The observation $o_u^{\mathrm{pl}}$ contains UE positions and demands, candidate features $(x,y,h,\theta,r)$, resource limits, UAV identity, and the identities and normalized configurations already selected on the map.
+
+The actor uses multi-head attention from candidates to UE embeddings and scores each candidate with demand density, pooled history, and UAV identity before masked softmax. Given state $s_0$ and order $\varpi=\varpi_m$, the joint policy is
+\begin{equation}
+ \mu^{\mathrm{pl}}(\bm q\mid s_0,\varpi)=\prod_{j=1}^U
+ \mu^{\mathrm{pl}}_{\Phi_{\varpi(j)}}(q_{\varpi(j)}\mid o^{\mathrm{pl}}_{\varpi(j)}),
+ \label{eq:placement}
+\end{equation}
+where $\Phi_u$ denotes the parameters of UAV $u$'s placement actor. All placement actors receive the same return $J$ from the subsequent allocation pass.
+
+\subsection{Allocation Phase}
+\textbf{Agents and observations.} After placement, UAVs observe their covered links perfectly and bid simultaneously for each UE $k_t$ in a random map-specific order. UAV $u$ sees its identity, limits, and normalized geometry, along with remaining shared PRBs $N_{\mathrm{rem}}^t$ and its own power $P_{u,\mathrm{rem}}^t$ as budget fractions. Each covered UE row contains relative coordinates, distance, demand, coverage, gain, and processed, served, and current flags. Gain is $(10\log_{10}g_k^u+200)/300$ clipped to $[0,1]$. The current UE's link and demand features are also passed separately. Uncovered rows are zeroed and masked.
+
+\textbf{Actions and Pareto masking.} Each UAV either abstains ($\mathrm{skip}$) or proposes a PRB--power pair $(n,p)$. We extend invalid-action masking~\cite{huang2022,rizvi2025} by comparing feasible bids on the same link. A pair $\zeta'=(n',p')$ dominates $\zeta=(n,p)$, written $\zeta'\prec\zeta$, if $n'\le n$, $p'\le p$, and at least one inequality is strict. With $[\overline n^u]=\{1,\ldots,\overline n^u\}$, we define the rate-feasible set, its Pareto frontier, and the actions that fit the remaining budgets as
+\begin{align}
+ \mathcal F_{uk}^{\mathrm{QoS}}&=\{(n,p)\in[\overline n^u]\times\mathcal P^u:
+        c_k^u=1,\ R_k^u(q_u,n,p)\ge R_k^{\rm req}\},\label{eq:qos}\\
+ \mathcal F_{uk}^{\mathrm{P}}&=\{\zeta\in\mathcal F_{uk}^{\mathrm{QoS}}:
+        \text{no }\zeta'\in\mathcal F_{uk}^{\mathrm{QoS}}\text{ satisfies }\zeta'\prec\zeta\},
+ \label{eq:frontier}\\
+ \mathcal A_u^t&=\{\mathrm{skip}\}\cup\{(n,p)\in\mathcal F_{u k_t}^{\mathrm{P}}:
+          n\le N_{\mathrm{rem}}^t,\ p\le P_{u,\mathrm{rem}}^t\}.
+ \label{eq:mask}
+\end{align}
+For each retained $n$, the frontier fixes $p_n$ at the minimum feasible power. Actor $\psi_u$ decides whether to bid ($b=1$) and how many PRBs to request, with probability $\mu^{\mathrm{al}}_{\psi_u}(1,n,p_n\mid o_u^t)=\mu^b_{\psi_u}(1\mid o_u^t)\,\mu^n_{\psi_u}(n\mid o_u^t,b=1)$. Including abstention gives at most $1+\overline n^u$ actions.
+
+The full bid set uses $\mathcal F^{\mathrm{QoS}}$ in place of $\mathcal F^{\mathrm{P}}$ in~\eqref{eq:mask}, with the same budgets and abstention option. Let $V_{\mathrm{P}}^\star$ denote the optimum in~\eqref{eq:recourse} with frontier bids only.
+
+\begin{samepage}
+\begin{proposition}[Preservation of the optimal allocation value]\label{prop:lossless}
+For fixed $\mathcal M,\bm q,\bm g$, any UE order and $\omega_n,\omega_p\ge0$, we have $V_{\mathrm{P}}^\star(\bm q,\bm g)=V_{\mathrm{F}}^\star(\bm q,\bm g)$.
+\end{proposition}
+\begin{proof}
+In a full-set optimizer, replace each dominated pair by a dominating frontier pair, which exists by finiteness and transitivity. Each replacement preserves service and the rate target, uses no more of either resource, and cannot lower $J$. For any UE order, only its assigned UAV bids for a served UE and all abstain for an unserved UE. Each bid fits the remaining budgets and wins, so $V_{\mathrm{P}}^\star\ge V_{\mathrm{F}}^\star$. Set inclusion gives the reverse inequality.
+\end{proof}
+\end{samepage}
+This pointwise equality preserves the expectation in~\eqref{eq:placement_problem} for every placement. A learned policy may still fall short of the optimum.
+
+\textbf{Association and reward.} For a nonempty bidder set $\mathcal U_t$, the controller selects the lowest-cost bid
+\begin{equation}
+ u^\star=\arg\min_{u\in\mathcal U_t}\kappa_u^t,\qquad
+ \kappa_u^t=\omega_n\,n_u^t/N_{\rm tot}+\omega_p\,p_u^t/\overline P^u .
+ \label{eq:arbiter}
+\end{equation}
+Ties favor higher rate, then lower UAV index. Only the winner spends resources, and all agents receive $r_t=1-\kappa_{u^\star}^t$. With no bids the UE remains unserved and $r_t=0$. For the shared pool with $N^u=N_{\rm tot}$, $\sum_t r_t=J$ in~\eqref{eq:objective}.
+
+\subsection{Training and Execution}\label{sec:training}
+Both phases use entropy-regularized clipped PPO~\cite{schulman2017} with clipping threshold $0.2$. During training, centralized critics observe global UE and UAV features, service, allocations, rates, and budgets. The placement critic also sees candidates and fits PopArt-normalized returns~\cite{popart2016}. Placement actors use the batch-normalized advantage $J-V^{\mathrm{pl}}(s_0)$. At execution, only the actors and bid controller are needed.
+
+For counterfactual credit~\cite{foerster2018}, we fix other bids $\bm a_{-u}^t$ and simulate each action $a$, reusing outcomes with identical winning bids and UAVs. With terminal flag $d_{t,a}$, next state $s'_{t,a}$, and behavior policy $\mu^{\mathrm{old}}_{u,t}$, we obtain
+
+\begin{align}
+ Q_{u,t}(a)&=r(s_t,a,\bm a_{-u}^t)/K+
+     \gamma(1-d_{t,a})V^{\mathrm{al}}(s'_{t,a}),\label{eq:qcf}\\
+ A_{u,t}(a)&=Q_{u,t}(a)-\sum_{b\in\mathcal A_u^t}
+                        \mu^{\mathrm{old}}_{u,t}(b)\,Q_{u,t}(b).
+\end{align}
+Each allocation actor normalizes its advantages by their root mean square. Following expected policy gradients~\cite{ciosek2018}, we maximize the clipped PPO surrogate averaged over all actions under the behavior policy. The allocation critic minimizes squared error against $K^{-1}\sum_{\tau=t}^K r_\tau$ ($\gamma=1$). The entropy weight for $H(b)+\mu^b(1)H(n\mid b=1)$ decays linearly over allocation episodes 1,000--3,000 (Table~\ref{tab:setup}).
+
+Each seed runs 710 global episodes of ten maps with orders $\varpi_0,\ldots,\varpi_9$. For a fixed placement batch, we keep the best allocation policy by deterministic evaluation over up to 50 updates (one episode per map per update). An update block stops after five checks without improvement if the Kullback--Leibler divergence is at most $10^{-3}$. Deterministic allocation returns score the sampled placements and train the placement actors and critic after ten warm-up episodes. Seed 2028 used 4,011 allocation updates (40,110 episodes).
+
+\section{Experimental Evaluation}
+\subsection{Simulation and Evaluation Protocol}\label{sec:sim}
+Five UAVs serve 50 UEs sampled uniformly over a $1~\mathrm{km}^2$ area. UE positions and demands remain fixed within each episode. Each PRB spans 12 subcarriers at 30~kHz spacing, consistent with 5G New Radio~\cite[Sects.~4.2 and~4.4.4.1]{3gpp38211}.
+
+\begin{table}[!ht]
+\caption{Network parameters and training settings.}
+\label{tab:setup}
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Parameter & Value \\
+\midrule
+Area, fleet, rates & $1~\mathrm{km}\times1~\mathrm{km}$, 5 UAVs, 50 UEs at 5, 10, or 15 Mbit/s \\
+Grid & $x,y$ in 0--1000~m by 100~m and $h$ in 250--300~m by 10~m\newline
+       $\theta$ in $30^\circ$--$60^\circ$ by $5^\circ$ \\
+Channel, noise & $f_c=3.5$~GHz, $d_0=1$~m, $\alpha=2$, $\eta_{\rm ant}=1$\newline
+                 $T_0=290$~K, $F_{\rm dB}=9$~dB \\
+PRBs & $W_0=360$ kHz, 135 shared PRBs, 1--10 per active link \\
+Power & 2 W per UAV, 0.1--1.0 W per active link in 0.1 W steps \\
+PPO & Clipping threshold 0.2, 4 epochs, KL threshold 0.02 \\
+Adam learning rates & $2\times10^{-4}$ (actors), $3\times10^{-4}$ (critics) \\
+Minibatch, entropy & $10$, $5\times10^{-4}$ (placement), $500$, $0.01\to0.001$ (allocation) \\
+Networks & 64-dimensional embeddings, 4 attention heads, PopArt step $10^{-4}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All methods use $(\omega_n,\omega_p)=(0.5,0.1)$. Training runs share maps and channel draws. We validate on ten maps every 20 global episodes and at termination. For seeds 2027--2029, the checkpoints with the highest mean validation return occur at episodes 660, 560, and 600, respectively.
+
+All checkpoints use the same 50 test maps (434--483), UE orders, and five channel draws (2027, 2028, 2030, 2032, 2034). We average test scores from single-draw searches with seeds 2029, 2031, and 2033. Paired differences are averaged over draws and applicable seeds within each map. We report percentile 95\% confidence intervals (CIs) from 100,000 map-level bootstrap resamples and exact two-sided Wilcoxon signed-rank tests on nonzero differences with average ranks for ties.
+
+We time initialization, placement, selection, and allocation after loading and warm-up on one thread of an AMD Ryzen 7 PRO 7840HS. Three repeats on maps 434--443 (channel seed 2027) give 90 runs across three checkpoints and 30 for other methods. We interleave our system and MC search with greedy allocation for the speed comparison.
+
+\subsection{Baselines}
+\textbf{Allocation.} The feasibility-only actor learns power over all budget-feasible bids in~\eqref{eq:qos}, using seed 2027 with the same placement procedure, reward, updates, and training budget. Greedy allocation submits each UAV's cheapest feasible bid to the arbiter. The learned placement paired with greedy allocation comes from our policy.
+
+\textbf{Placement.} We assign K-means centroids~\cite{lloyd1982} to distinct grid sites by minimum total squared distance. All UAVs share one of 42 altitude--angle pairs. Fixed K-means uses $(290~\mathrm{m},50^\circ)$, which maximized mean $J$ with greedy allocation on ten validation maps (214--223) and three selection draws. For each test map, Monte Carlo (MC) search scores all 42 pairs on one common simulated channel draw and selects the pair with the highest $J$. One allocation pass on the independent evaluation channel brings the total to 43. The oracle selects the pair on the evaluation channel itself.
+
+\subsection{Service, Resources, and Online Computation}
+\begin{table}[!ht]
+\caption{Urban results. Rows using learned placement or Pareto allocation
+average three seeds, except feasibility-only training (seed 2027).
+Values after $\pm$ are sample standard deviations. The oracle maximizes
+$J$ over the same sites and 42 shared pairs for each allocator.}
+\label{tab:urban-results}
+\centering
+\small
+\setlength{\tabcolsep}{1.75pt}
+\newcommand{\meanstd}[2]{\ensuremath{#1{\pm}#2}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Placement & Allocation & \shortstack{Served\\UEs (\%)} & PRBs
+  & \shortstack{Power\\(W)} & \shortstack{Mean\\$J$} & Passes & \shortstack{Time\\(s/map)} \\
+\midrule
+\textbf{Learned} & \textbf{Pareto} & \meanstd{\servedOurs}{0.04} & \meanstd{130.72}{0.11} & \meanstd{6.53}{0.01} & 47.73 & 1 & \wallOurs \\
+Learned & Feasible & 95.78 & 130.10 & 7.33 & 47.04 & 1 & 0.495 \\
+Learned & Greedy & \meanstd{91.50}{0.20} & \meanstd{134.83}{0.08} & \meanstd{4.70}{0.02} & 45.01 & 1 & 0.179 \\
+\addlinespace[0.2em]
+K-means fixed & Pareto & \meanstd{\servedFixMask}{0.03} & \meanstd{129.66}{0.03} & \meanstd{5.42}{0.00} & 47.99 & 1 & \wallFixMask \\
+K-means fixed & Greedy & \servedFixGreedy & 132.65 & 4.86 & 47.36 & 1 & 0.072 \\
+K-means MC & Greedy & \servedMCGreedy & 131.28 & 4.89 & 47.79 & 43 & \wallMCGreedy \\
+K-means MC & Pareto & \meanstd{\servedMCMask}{0.04} & \meanstd{129.58}{0.05} & \meanstd{5.32}{0.01} & 48.17 & 43 & 12.005 \\
+\addlinespace[0.2em]
+K-means oracle & Greedy & 97.50 & 131.24 & 4.89 & 48.02 & 42 & 1.902 \\
+K-means oracle & Pareto & \meanstd{98.17}{0.00} & \meanstd{129.66}{0.03} & \meanstd{5.28}{0.00} & 48.34 & 42 & 11.711 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\textbf{Effect of masking.} At fixed K-means placements, links with feasible bids averaged 88 pairs before budget checks. The frontier retained 1.8 on average (at most five). With seed 2027 and identical placements, masking raised service from 96.34\% to 97.46\% over feasibility-only training, or 0.56 UEs per map (CI 0.20 to 0.94). With learned placement the same-seed gain was 0.64 UEs (CI 0.39 to 0.90), with 0.81~W less power.
+
+\textbf{Allocation.} With fixed K-means geometry, Pareto allocation served 0.65 more UEs per map than greedy (CI 0.46 to 0.84, $p<10^{-7}$) and gained 0.63 in mean $J$ (CI 0.44 to 0.82). Table~\ref{tab:urban-results} shows the accompanying PRB savings and increase in power. With learned placements held fixed the gain was 2.79 UEs per map (CI 2.50 to 3.06), with gains on all 50 maps after averaging over seeds and draws. With separate MC searches it was 0.39 UEs (CI 0.27 to 0.52).
+
+\textbf{Online computation.} The full one-pass system was \speedupMC{} times as fast as K-means MC search with greedy allocation (43 passes) at similar service. It used 1.63~W more power and had a slightly lower mean $J$ (47.73 versus 47.79). Fixed K-means with our allocator took \wallFixMask~s per map and served 0.22 more UEs than the search baseline (CI 0.07 to 0.37).
+
+\textbf{Placement.} With the masked allocator, fixed K-means served 0.20 more UEs per map than learned placement (CI 0.05 to 0.35, $p=0.0017$) while using fewer PRBs and less power. MC search gained a further 0.18 UEs (CI 0.06 to 0.30) over fixed K-means at higher runtime. All learned placement policies chose $60^\circ$ throughout testing. Uniform user locations may favor K-means, and the effect of adapting each UAV under nonuniform demand remains open.
+
+\section{Conclusion}
+Pareto masking preserves the optimal allocation value for fixed placement and link gains and improved service in the matched-seed experiment. The one-pass system served a similar share of UEs as K-means MC search with greedy allocation at \speedupMC{} times the speed and 1.63~W higher transmit power. With the masked allocator, fixed K-means geometry served more UEs than learned geometry on these maps with uniformly distributed users.
+
+\providecommand{\doi}[1]{}
+\renewcommand{\doi}[1]{\href{https://doi.org/\detokenize{#1}}{\nolinkurl{doi:#1}}}
+\AddToHook{env/thebibliography/begin}{\let\originalbibitem\bibitem\renewcommand{\bibitem}{\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\originalbibitem}}
+\begin{thebibliography}{23}
+\bibitem{3gpp38211}
+3GPP: NR; physical channels and modulation.
+Technical Specification 38.211, V17.9.0 (Release 17),
+3rd Generation Partnership Project (2024), ETSI TS 138 211 V17.9.0
+
+\bibitem{ahmed2026}
+Ahmed, A.I., Dr\u{a}gulinescu, A.M., Amhoud, E.M.:
+Hetero-Net: An energy-efficient resource allocation and 3D placement in
+heterogeneous LoRa networks via multi-agent optimization.
+In: IEEE ICC Workshops. pp.~1--6 (2026).
+\doi{10.1109/ICCWorkshops63917.2026.11586253}
+
+\bibitem{alhourani2014urban}
+Al-Hourani, A., Kandeepan, S., Jamalipour, A.:
+Modeling air-to-ground path loss for low altitude platforms in urban environments.
+In: IEEE GLOBECOM. pp.~2898--2904 (2014).
+\doi{10.1109/GLOCOM.2014.7037248}
+
+\bibitem{alhourani2014}
+Al-Hourani, A., Kandeepan, S., Lardner, S.:
+Optimal LAP altitude for maximum coverage.
+IEEE Wireless Commun. Lett. \textbf{3}(6), 569--572 (2014).
+\doi{10.1109/LWC.2014.2342736}
+
+\bibitem{alzenad2017}
+Alzenad, M., El-Keyi, A., Lagum, F., Yanikomeroglu, H.:
+3-D placement of an unmanned aerial vehicle base station (UAV-BS) for
+energy-efficient maximal coverage.
+IEEE Wireless Commun. Lett. \textbf{6}(4), 434--437 (2017).
+\doi{10.1109/LWC.2017.2700840}
+
+\bibitem{amos2023}
+Amos, B.: Tutorial on amortized optimization.
+Found. Trends Mach. Learn. \textbf{16}(5), 592--732 (2023).
+\doi{10.1561/2200000102}
+
+\bibitem{balanis2016}
+Balanis, C.A.: Antenna Theory: Analysis and Design. Wiley, 4th edn. (2016)
+
+\bibitem{ciosek2018}
+Ciosek, K., Whiteson, S.: Expected policy gradients.
+In: Proc. AAAI Conf. Artif. Intell. vol.~32 (2018).
+\doi{10.1609/aaai.v32i1.11607}
+
+\bibitem{foerster2018}
+Foerster, J., Farquhar, G., Afouras, T., Nardelli, N., Whiteson, S.:
+Counterfactual multi-agent policy gradients.
+In: Proc. AAAI Conf. Artif. Intell. vol.~32, pp.~2974--2982 (2018).
+\doi{10.1609/aaai.v32i1.11794}
+
+\bibitem{popart2016}
+van Hasselt, H., Guez, A., Hessel, M., Mnih, V., Silver, D.:
+Learning values across many orders of magnitude.
+In: Adv. Neural Inf. Process. Syst. vol.~29, pp.~4287--4295 (2016)
+
+\bibitem{he2018}
+He, H., Zhang, S., Zeng, Y., Zhang, R.:
+Joint altitude and beamwidth optimization for UAV-enabled multiuser communications.
+IEEE Commun. Lett. \textbf{22}(2), 344--347 (2018).
+\doi{10.1109/LCOMM.2017.2772254}
+
+\bibitem{huang2022}
+Huang, S., Onta\~n\'on, S.:
+A closer look at invalid action masking in policy gradient algorithms.
+Int. FLAIRS Conf. Proc. \textbf{35} (2022).
+\doi{10.32473/flairs.v35i.130584}
+
+\bibitem{kellerer2004}
+Kellerer, H., Pferschy, U., Pisinger, D.:
+Knapsack Problems. Springer, Berlin (2004).
+\doi{10.1007/978-3-540-24777-7}
+
+\bibitem{lloyd1982}
+Lloyd, S.: Least squares quantization in PCM.
+IEEE Trans. Inf. Theory \textbf{28}(2), 129--137 (1982).
+\doi{10.1109/TIT.1982.1056489}
+
+\bibitem{rizvi2025}
+Rizvi, D., Boyle, D.:
+Multi-agent reinforcement learning with action masking for UAV-enabled
+mobile communications.
+IEEE Trans. Mach. Learn. Commun. Netw. \textbf{3}, 117--132 (2025).
+\doi{10.1109/TMLCN.2024.3521876}
+
+\bibitem{schulman2017}
+Schulman, J., Wolski, F., Dhariwal, P., Radford, A., Klimov, O.:
+Proximal policy optimization algorithms. arXiv:1707.06347 (2017)
+
+\bibitem{shannon1948}
+Shannon, C.E.: A mathematical theory of communication.
+Bell Syst. Tech. J. \textbf{27}(4), 623--656 (1948).
+\doi{10.1002/j.1538-7305.1948.tb00917.x}
+
+\bibitem{sinha1979}
+Sinha, P., Zoltners, A.A.: The multiple-choice knapsack problem.
+Oper. Res. \textbf{27}(3), 503--515 (1979).
+\doi{10.1287/opre.27.3.503}
+
+\bibitem{song2025}
+Song, Y., Zeng, Q., Chen, G., Yuan, G., Duan, H.:
+Multi-agent proximal policy optimization based efficient user association
+and resource allocation in UAV-assisted heterogeneous cellular networks.
+Comput. Commun. \textbf{238}, 108172 (2025).
+\doi{10.1016/j.comcom.2025.108172}
+
+\bibitem{wang2026}
+Wang, R., Ghoura, E.M., Alhussein, O., Yang, Y., Ren, J., Xu, S., Muhaidat, S.:
+Two-layer reinforcement learning-assisted joint beamforming and trajectory
+optimization for multi-UAV downlink communications. arXiv:2601.12659 (2026)
+
+\bibitem{wu2026}
+Wu, X., Hou, C., Meng, G., Zhou, Z., Liu, Q.:
+Joint trajectory and power optimization for loosely coupled tasks: A
+decoupled-critic MAPPO approach.
+Drones \textbf{10}(2), 116 (2026).
+\doi{10.3390/drones10020116}
+
+\bibitem{yang2018}
+Yang, Z., Pan, C., Shikh-Bahaei, M., Xu, W., Chen, M., Elkashlan, M.,
+Nallanathan, A.: Joint altitude, beamwidth, location, and bandwidth
+optimization for UAV-enabled communications.
+IEEE Commun. Lett. \textbf{22}(8), 1716--1719 (2018).
+\doi{10.1109/LCOMM.2018.2846241}
+
+\bibitem{yu2022}
+Yu, C., Velu, A., Vinitsky, E., Gao, J., Wang, Y., Bayen, A., Wu, Y.:
+The surprising effectiveness of PPO in cooperative multi-agent games.
+In: Adv. Neural Inf. Process. Syst. vol.~35, pp.~24611--24624 (2022).
+\doi{10.52202/068431-1787}
+\end{thebibliography}
+\end{document}

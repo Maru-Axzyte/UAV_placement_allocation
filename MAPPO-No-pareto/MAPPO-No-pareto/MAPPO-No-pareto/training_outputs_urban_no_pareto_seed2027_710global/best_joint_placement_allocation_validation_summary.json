@@ -1,0 +1,34 @@
+{
+  "checkpoint_episode": 7000,
+  "checkpoint_path": "C:\\Users\\user0\\UAV\\MAPPO-No-pareto\\MAPPO-No-pareto\\training_outputs_urban_no_pareto_seed2027_710global\\checkpoints\\best_validation_global_episode_7000.pt",
+  "training_phase": "joint_placement_allocation",
+  "validation_seeds": [
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223
+  ],
+  "selection_objective": "mean_scalar_team_return",
+  "selection_score": [
+    47.847537037037
+  ],
+  "num_layouts": 10,
+  "num_evaluations": 10,
+  "mean_sum_reward": 47.84753703703704,
+  "std_sum_reward": 1.986834729699807,
+  "mean_allocation_return": 47.84753703703704,
+  "mean_placement_return": 47.84753703703704,
+  "mean_served_count": 48.7,
+  "min_served_count": 43,
+  "max_served_count": 50,
+  "perfect_count": 4,
+  "perfect_rate": 0.4,
+  "mean_total_used_power_w": 7.19,
+  "mean_total_used_prbs": 133.1
+}

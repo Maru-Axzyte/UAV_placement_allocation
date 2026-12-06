@@ -1,0 +1,284 @@
+Liệt kê review của codex 06_12_2026
+RÀ SOÁT DRAFT9 THEO CODE CHÍNH
+
+Bản thảo được rà là draft_v9.pdf. Thống kê của mô hình Pareto chính lấy từ checkpoint, log và lượt đánh giá của Pareto-urban-main. MAPPO-No-pareto chứa baseline feasibility-only. Số của baseline chỉ phục vụ phần đối chứng §4.2 và các phép so sánh ghép cặp được nêu tên rõ ràng. Đường dẫn và số dòng tính từ thư mục gốc workspace.
+
+
+1. CẬN 10 BID VÀ KIỂM THỬ SÁT NGƯỠNG QoS
+Trang 5, §3.2, phương trình (6)–(9) và Proposition 1
+
+Draft9 đã nêu rõ cận 1 + n̄_u trong §3.2, trang 5, và Bảng 1 cho tối đa 10 PRB mỗi bid. Theo đó cận xấu nhất là 10 bid phân bổ cho một UAV tại một lượt UE. Code duyệt n từ 1 đến 10 và giữ tối đa một mức công suất cho mỗi n. Với n cố định, đó là công suất nhỏ nhất đạt QoS. Cặp này chỉ nằm trên frontier nếu cần công suất thấp hơn mọi cặp khả thi dùng ít PRB hơn. Khi tính cả abstain, tập hành động có tối đa 11 lựa chọn. Số bid thực tế tùy liên kết và ngân sách còn lại.
+
+Đếm riêng trên các vị trí K-means fixed bằng môi trường Pareto cho thấy mask giảm từ 88,03 xuống 1,84 cặp trên 17.680 liên kết có bid khả thi. Mức giảm là 47,74 lần hoặc 31,30 lần khi tính abstain. Số lớn nhất quan sát được trong phép đếm này là 5 bid, thấp hơn cận 10. Đây là phép kiểm tập hành động của môi trường tại cấu hình cố định.
+
+Bid đạt QoS và bid được giữ trên frontier là hai phép kiểm khác nhau. Tôi xác nhận bằng arbiter của code chính rằng (4 PRB, 0,2 W) đạt 14,174549 Mbit/s trong ca kiểm thử với yêu cầu 10 Mbit/s. Tuy nhiên, tại cùng liên kết thì (4 PRB, 0,1 W) cũng đạt 12,736809 Mbit/s và dùng cùng số PRB với ít công suất hơn. Cặp (3 PRB, 0,2 W) đạt 11,078728 Mbit/s và cũng trội hơn (4 PRB, 0,2 W) nhờ dùng ít PRB hơn. Vì vậy loại (4 PRB, 0,2 W) là đúng theo tiêu chí Pareto.
+
+Ca thử số học dùng chính ver2.py của Pareto-urban-main và gain gán có chủ đích. Trên hình học map 434, UAV 0 phủ UE ID 12 có nhu cầu 10 Mbit/s. Gain tại liên kết này là 2.101408672453524e-10. Các liên kết khác trong vùng phủ dùng gain 1e-13, cho tốc độ tối đa 3,260389 Mbit/s, thấp hơn yêu cầu tối thiểu 5 Mbit/s. Fleet bắt đầu với 135 PRB và 2 W mỗi UAV.
+
+  PRB  Công suất   Rate ở arbiter        Mask trong ca thử   Gửi trực tiếp qua arbiter
+   2    1,0 W       9,478044607289       Loại                 Từ chối
+   3    0,1 W       9,999999999999998    Giữ                  Từ chối
+   3    0,2 W      11,078728165029       Loại                 Chấp nhận
+   4    0,1 W      12,736809085828       Loại                 Chấp nhận
+   4    0,2 W      14,174548968213       Loại                 Chấp nhận
+
+Điểm cần kiểm tra nằm ở (3 PRB, 0,1 W). Mask nhân nhiễu theo k_B × T × W_0 × F × n và tính được 10 Mbit/s. Arbiter dùng k_B × T × (n × W_0) × F và tính được 9,999999999999998 Mbit/s. Hai giá trị nhiễu lệch nhau một đơn vị ở vị trí cuối của biểu diễn float64. Với so sánh QoS trực tiếp ở source hiện có, mask giữ (3 PRB, 0,1 W) rồi loại các cặp lớn hơn về tài nguyên, nhưng arbiter từ chối chính cặp đó. Frontier của liên kết này chỉ có một bid trong ca thử. Ở inference mỗi UAV gửi một bid hoặc abstain, sau khi phân xử chương trình chuyển sang UE kế tiếp.
+
+Tập bid đầy đủ ở đây được liệt kê bằng chính arbiter của code Pareto với cùng gain và ngân sách. Đây là phép kiểm điều kiện mask của simulator Pareto. Kết quả inference của checkpoint feasibility-only được ghi riêng ở mục 8. Liệt kê 100 cặp và replay 50 bước cho thấy bid tốt nhất trong tập đầy đủ là (4 PRB, 0,1 W), phục vụ một UE với J = 0,9801851852. Tập đã mask cho J = 0 trong ca gán gain này.
+
+Làm tròn score ở 12 chữ số thập phân khi chọn snapshot và checkpoint là quy tắc đã xác nhận trong code, xem mục 10. Hai phép kiểm QoS trong version hiện có dùng rate trực tiếp. Tôi cũng chạy thử arbiter với rate làm tròn 12 chữ số riêng cho ca này. 9,999999999999998 thành 10,000000000000 và bid (3 PRB, 0,1 W) được chấp nhận. Nếu bản chạy chính thức áp dụng quy ước đó ngay khi kiểm QoS ở cả hai bước thì phản ví dụ này không tái hiện trên bản đó.
+
+§3.2 đã định nghĩa bid qua QoS và ngân sách trong (6)–(8), rồi nêu phạm vi của Proposition 1 đối với cấu hình và gain cố định. Kết luận của bản thảo ở đây khớp với bài toán đã định nghĩa. Phản ví dụ giữ vai trò kiểm thử số học cho phiên bản simulator trong workspace. Nguồn của tỷ lệ phục vụ công bố là các lượt đánh giá checkpoint Pareto.
+
+Code đối chiếu
+- Pareto-urban-main/ver2.py, dòng 1016–1048 và 1114–1142.
+- Pareto-urban-main/env.py, dòng 186–206.
+- Pareto-urban-main/strict_local_independent_mappo.py, dòng 1208–1236.
+- Phụ lục chạy trực tiếp bằng môi trường mô phỏng của code chính.
+
+
+2. THAM SỐ MINIBATCH 500 VÀ CỠ LÔ CRITIC TRONG CODE
+Trang 7, Bảng 1, và §3.3
+
+Giá trị 500 ở Bảng 1 khớp với tham số allocation_minibatch_size của code và cũng là số transition thu trong một update gồm 10 map × 50 UE. Vòng cập nhật critic chia cùng rollout thành các minibatch có cận trên 64. Mỗi epoch gồm 7 minibatch × 64 và 1 minibatch × 52. Critic chạy đủ bốn epoch trước vòng actor, nên có 32 bước optimizer critic trên mỗi allocation update. Actor chạy tối đa bốn epoch và có thể dừng sớm theo KL.
+
+Tôi gắn bộ đếm vào đường cập nhật critic của trainer Pareto chính và đưa vào 500 transition kiểm thử. Chuỗi [64, 64, 64, 64, 64, 64, 64, 52] xuất hiện bốn lần và bộ đếm optimizer ghi đúng 32 bước. Đây là phép kiểm vòng lặp huấn luyện của code chính với dữ liệu kiểm thử, tách khỏi thống kê kết quả checkpoint.
+
+Giữ 500 là tham số cấu hình. Nếu tài liệu tái lập cần mô tả bước optimizer, có thể bổ sung rằng allocation critic chia nhỏ rollout thành các lô tối đa 64, chạy bốn epoch trước khi tính counterfactual advantage, còn actor chạy tối đa bốn epoch.
+
+Code đối chiếu
+- Pareto-urban-main/strict_local_independent_mappo.py, dòng 1429–1458, 1479–1482 và 1529–1535.
+
+
+3. PHƯƠNG TRÌNH (12) THIẾU ĐIỀU KIỆN LẤY TRUNG BÌNH
+Trang 6, §3.3, phương trình (11)–(12)
+
+Ký hiệu E_t dễ được hiểu là trung bình trên mọi bước trong minibatch. Code bỏ qua bước mà UAV chỉ có lựa chọn abstain. Sau đó code lấy trung bình policy loss và entropy trên các bước còn lựa chọn của chính UAV đó. Nếu một UAV bị buộc abstain ở toàn minibatch, vòng lặp bỏ qua cập nhật actor ấy.
+
+Gọi I_u = {t trong minibatch B sao cho |A_u^t| > 1}. Khi chỉ có một hành động, advantage của nó bằng 0 theo (11), nên số hạng surrogate cũng bằng 0. Nếu I_u khác rỗng, trung bình trên toàn B bằng trung bình của code trên I_u nhân với |I_u|/|B|. Điều kiện này vì vậy thay đổi hệ số của objective.
+
+Ví dụ đã chạy với hàm expected_clipped_loss trong repo. Ở bước có hai hành động, dùng xác suất cũ [0,50, 0,50], xác suất mới [0,55, 0,45], advantage [1, −1] và epsilon 0,2. Surrogate có trọng số bằng 0,55 − 0,45 = 0,10. Bước buộc abstain cho 0. Trung bình trên hai bước cho 0,05, còn code lấy trung bình trên I_u và cho 0,10.
+
+Trên một lượt greedy ở map 434, channel seed 2027, tại vị trí K-means fixed, số bước có lựa chọn của năm UAV lần lượt là 15, 15, 11, 12 và 13 trên 50. Đây là phép kiểm cho thấy hiện tượng có thể xuất hiện trong môi trường thật của thí nghiệm. Các số này mô tả lượt greedy kiểm thử.
+
+Sửa (12) thành kỳ vọng trên I_u trong từng minibatch. Có thể ghi “The actor and its entropy term are averaged over steps with more than one admissible action. We skip the actor update when that set is empty.”
+
+Code đối chiếu
+- Pareto-urban-main/strict_local_independent_mappo.py, dòng 1467–1475 và 1479–1519.
+- Pareto-urban-main/learning_credit.py, dòng 20–35.
+
+
+4. HAI NGƯỠNG KL DÙNG HAI CÁCH TỔNG HỢP
+Trang 6, §3.3, và trang 7, Bảng 1
+
+Code tính D_KL(policy cũ || policy mới) ở các bước có nhiều hơn một hành động. Ngưỡng 0,02 để dừng sớm allocation actor dùng giá trị lớn nhất trong các KL trung bình theo từng UAV. Ngưỡng 0,001 của vòng huấn luyện nội bộ dùng trung bình gộp trên các cặp UAV–bước hợp lệ. Vòng nội bộ còn yêu cầu đã có ít nhất năm lần kiểm tra mà điểm tất định của allocator không cải thiện.
+
+Tôi gọi chính hàm KL của trainer với một quyết định có KL 0,03 ở một UAV và 99 quyết định có KL bằng 0 ở một UAV khác. Trung bình gộp trả 0,0003, còn giá trị lớn nhất theo UAV là 0,03. Trong cùng ví dụ, điều kiện KL của vòng nội bộ đạt và ngưỡng dừng sớm của actor bị vượt. Hai điều kiện phục vụ hai quyết định khác nhau trong code.
+
+Sửa §3.3 để nêu rõ “maximum of the per-UAV mean KL divergences” cho dừng actor và “mean KL over all non-singleton UAV decisions” cho tiêu chí vòng nội bộ. Nêu rõ tiêu chí năm lần kiểm tra đi cùng ngưỡng thứ hai.
+
+Code đối chiếu
+- Pareto-urban-main/strict_local_independent_mappo.py, dòng 1394–1410, 1529–1536 và 2612–2629.
+
+
+5. §3.1–3.2 THIẾU THỨ HẠNG PHỤC VỤ UE TRONG ĐẦU VÀO CỦA CẢ HAI PHA
+Trang 4–5, §3.1–3.2
+
+§3.1 mô tả dữ liệu UE bằng tọa độ và nhu cầu. Thứ tự phục vụ được giới thiệu ở §3.2. Trong code, reset() xác định thứ tự UE theo seed của map ngay trước placement. Placement encoder và allocation encoder đều nối vị trí chuẩn hóa trong thứ tự này vào mỗi token UE. Allocation encoder chỉ dùng các hàng UE thuộc vùng phủ.
+
+Tôi giữ nguyên tập UE và đảo thứ tự các hàng trên cùng actor khởi tạo. Logit placement đổi tối đa khoảng 0,0001351. Khi đảo đồng thời hàng và mask của allocation encoder, embedding đổi tối đa khoảng 0,08324. Phép thử xác nhận thứ tự là một phần đầu vào thực sự của kiến trúc. Hai con số đo trên actor khởi tạo.
+
+Có thể bổ sung “For each map, the service order is fixed before placement. Both encoders append the normalized service rank to each visible UE token. The placement encoder sees all UEs, and the allocation encoder sees only covered UEs.”
+
+Code đối chiếu
+- Pareto-urban-main/ver2.py, dòng 554–575.
+- Pareto-urban-main/strict_local_independent_mappo.py, dòng 220–231 và 287–298.
+
+
+6. NGUỒN DỮ LIỆU CỦA HÌNH 1(a)
+Trang 7, Hình 1(a), và §3.3
+
+Trong trainer Pareto, placement PPO dùng initial_zero_shot_return, tức J của placement vừa lấy mẫu, chấm bằng allocator ở đầu batch. Vòng cập nhật allocator chạy sau khi điểm đó được dùng. Đường xuất đồ thị global mặc định lại lấy final_evaluations sau khi khôi phục snapshot allocator được chọn trên chính batch đó. Trainer ghi điểm sau cập nhật vào sum_reward và training_rewards, rồi launcher lấy trung bình training_rewards trên từng nhóm 10 map.
+
+Caption ở trang 7 đã nêu rằng Hình 1 lấy reward từ seed 2028, lấy trung bình trên 10 map mỗi global episode cho panel (a) và cho biết cửa sổ trung bình 20 và 200 episode. Khi tái lập, cần dùng đúng cột gốc của run Pareto seed 2028. Artifact dựng hình chưa có trong workspace, nên đây là ghi chú về nguồn dữ liệu.
+
+Code chính đối chiếu
+- Pareto-urban-main/strict_local_independent_mappo.py, dòng 2429–2446 và 2638–2651.
+- Pareto-urban-main/train_strict_local_mappo.py, dòng 2471–2475, 3117–3124, 3173–3176 và 3298–3300.
+- Pareto-urban-main/run_pareto_global.py, dòng 146–163.
+
+
+7. GIAO THỨC 43 LƯỢT TRONG DRAFT VÀ LỆNH BENCHMARK TÁI LẬP
+Trang 7–8, §4.1–4.2 và Bảng 2
+
+Draft9 đã nêu rõ ở §4.2 rằng MC chấm 42 cấu hình với một seed chọn hình học rồi đánh giá một lần trên kênh độc lập, tổng 43 lượt phân bổ. §4.1 ghi rõ đo xen kẽ pipeline của bài với MC + greedy trên cùng các map. Bản thảo cũng nêu cách lấy trung bình kết quả của các tìm kiếm single-draw chạy riêng với các seed 2029, 2031 và 2033.
+
+Script benchmark_urban.py chạy trực tiếp ở mặc định chấm trung bình trên ba seed trước khi chọn một cấu hình, tổng 42 × 3 + 1 = 127 lượt. Truyền một seed, ví dụ --selection-seeds 2029, cho đúng 43 lượt. Bộ đếm lời gọi xác nhận vòng lặp của script trong workspace chạy từng nhóm phương pháp. Các quan sát này mô tả cách chạy file trong workspace. Để tái lập phép đo đã công bố, giữ giao thức của draft và lưu lệnh, thứ tự chạy cùng timing gốc đã dùng.
+
+Replay chất lượng cho 97,051% với MC + greedy khi tìm riêng theo từng seed rồi lấy trung bình. Cách chấm gộp ba seed cho 97,208%. Số 97,051% khớp quy trình draft9. Từ hai thời gian đã công bố, 1,900/0,427 ≈ 4,45. Log gốc của phép đo tương ứng là bằng chứng cần dùng để kiểm tra hệ số đó.
+
+Code đối chiếu
+- Pareto-urban-main/benchmark_urban.py, dòng 43–54, 96–104 và 128–144.
+- Pareto-urban-main/urban_same_allocator.py, dòng 118–129.
+
+
+8. §4.2 CẦN MÔ TẢ CHÍNH XÁC PHÉP ĐỐI CHỨNG FEASIBILITY-ONLY
+Trang 8, §4.2–4.3
+
+Hai nhánh dùng cùng giới hạn và quy tắc dừng. Log seed 2027 của Pareto ghi 38.460 episode huấn luyện allocator, tương đương 3.846 update. Nhánh feasibility-only ghi 42.040 episode, tương đương 4.204 update. Vì vậy “same training budget” nên viết thành cùng ngân sách tối đa và quy tắc dừng, kèm số update thực tế.
+
+Nhánh feasibility-only học một power head theo số PRB đã chọn. Entropy tối ưu có thêm phần của phân phối công suất có điều kiện. Code Pareto chọn công suất tối thiểu theo số PRB và power entropy bằng 0. Trên cùng vị trí K-means, mức tăng từ 96,34% lên 97,46%, tương đương khoảng 0,56 UE/map, là so sánh hai biến thể allocator ở seed 2027. Phía feasibility-only 96,344% đã được tái lập bằng checkpoint có trong workspace. Phía Pareto 97,46% là số báo cáo trong draft.
+
+Kết quả kiểm chứng riêng của các baseline
+
+Tôi dùng 50 map test 434–483 và năm seed kênh đánh giá 2027, 2028, 2030, 2032, 2034. Với K-means MC, ba seed chọn cấu hình 2029, 2031 và 2033 được chạy riêng trước khi lấy trung bình. Với feasibility-only, checkpoint đối chứng được chọn ở global episode 700, tức map episode 7000. Replay của checkpoint này khớp từng dòng trong 50 kết quả test gốc ở channel seed 2027.
+
+  Baseline                               Draft9     Chạy lại
+  K-means fixed + greedy                 96,19%      96,192%
+  K-means MC + greedy                    97,05%      97,051%
+  K-means oracle + greedy                97,50%      97,504%
+  Learned placement + feasibility-only  95,78%      95,776%
+  K-means fixed + feasibility-only      96,34%      96,344%
+
+Mười map validation và ba seed chọn cấu hình cho đúng cặp K-means fixed 290 m, 50°. Các con số vừa nêu là kết quả của baseline. Các số Pareto khi so sánh với baseline phải lấy từ lượt Pareto tương ứng trên cùng map và seed kênh.
+
+Có thể viết “Both variants used the same training caps and stopping rule. Early stopping yielded 3,846 and 4,204 allocator updates for the Pareto and feasibility-only variants, respectively.”
+
+Nếu muốn đo riêng bước loại các cặp bị trội giữa những mức PRB khác nhau, biến thể sát nhất là giữ công suất tối thiểu cho từng n khả thi rồi giữ mọi n khả thi. So sánh biến thể này với frontier đầy đủ bằng cùng actor hai head và cùng số update. Cách đối chứng này dựa ngay trên hai bước trong code. Bước đầu lấy feasible_power[0]. Bước sau chỉ giữ cặp nếu power index nhỏ hơn mức tốt nhất ở các n trước.
+
+Code và log đối chiếu
+- Pareto-urban-main/seed_queue_logs/seed_2027.log, dòng 216–217.
+- Log đối chứng tại MAPPO-No-pareto/MAPPO-No-pareto/MAPPO-No-pareto/training_outputs_urban_no_pareto_seed2027_710global/training_budget_summary.json.
+- MAPPO-No-pareto/MAPPO-No-pareto/MAPPO-No-pareto/strict_local_independent_mappo.py, dòng 604–610, 1247–1267 và 1469–1492.
+- Pareto-urban-main/ver2.py, dòng 1037–1048.
+
+
+9. BẢNG 2 THIẾU J, ĐẠI LƯỢNG DÙNG ĐỂ CHỌN CHECKPOINT VÀ CẤU HÌNH
+Trang 8–9, Bảng 2, §4.3 và Conclusion
+
+Code chọn snapshot theo trung bình team return. Tính lại từ trung bình đã làm tròn trong Bảng 2 với J = S − 0,5N_used/135 − 0,05P, trong đó S bằng 50 nhân tỷ lệ phục vụ và P tính theo watt.
+
+  Cấu hình                  J xấp xỉ theo Bảng 2
+  Learned + Pareto          47,73
+  K-means MC + Greedy        47,79
+  K-means fixed + Pareto     47,99
+
+Learned + Pareto và K-means MC + Greedy có tỷ lệ phục vụ báo cáo là 97,08% và 97,05%. CI 95% của chênh lệch phục vụ trải từ −0,29 đến +0,34 điểm phần trăm. Hệ học dùng thêm khoảng 1,63 W. Với số làm tròn đang có, phép trừ chi phí làm J của hệ học thấp hơn khoảng 0,065. Muốn suy luận thống kê về J cần tính chênh lệch ghép cặp trên J từng map.
+
+Kết quả phân tích placement trong chính Bảng 2 đáng nêu sớm hơn. Khi dùng cùng allocator Pareto, K-means fixed phục vụ thêm khoảng 0,20 UE/map, dùng ít hơn 1,06 PRB và 1,11 W so với learned placement. Thời gian báo cáo là 0,318 so với 0,427 s/map. Đây là căn cứ để trình bày giá trị của allocator Pareto khi giữ placement cố định. Nên thêm cột J và nêu rõ đại lượng đang so sánh ở từng kết luận.
+
+Code đối chiếu
+- Pareto-urban-main/strict_local_independent_mappo.py, dòng 2289–2301.
+- Pareto-urban-main/train_strict_local_mappo.py, dòng 1159–1169.
+- Pareto-urban-main/ver2.py, dòng 1144–1147 và 1287–1294.
+
+
+10. QUY TẮC LÀM TRÒN VÀ NGUỒN THỐNG KÊ CỦA MÔ HÌNH CHÍNH
+§3.3, §4.1, §4.3 và Hình 1
+
+Quy tắc tác giả xác nhận là làm tròn đến 12 chữ số sau dấu thập phân. Trong code chính, _fixed_batch_score() áp dụng round(mean J, 12) khi chọn snapshot allocator trên 10 map của batch. validation_selection_score() áp dụng round(score, 12) trên mean_sum_reward khi chọn checkpoint validation. Trong vòng chọn allocator, hai điểm bằng nhau sau làm tròn thì code lưu snapshot mới hơn và lượt đó vẫn được tính vào số lần kiểm tra chưa cải thiện. Việc hiển thị phần trăm trong Bảng 2 là bước báo cáo riêng.
+
+§4.1 đã nêu ghép cặp theo map, bootstrap 100.000 mẫu và Wilcoxon hai phía trên chênh lệch map khác 0 với hạng trung bình khi đồng hạng. Khi tái lập, dùng script tổng hợp chính thức để xác nhận đại lượng và thời điểm áp dụng quy ước 12 chữ số thập phân. Các vị trí round(..., 12) đã đối chiếu trong workspace thuộc bước chọn bằng J.
+
+Với thống kê ghép cặp, đầu vào phía đề xuất phải là lượt chạy từ checkpoint của mô hình Pareto chính. Nếu báo chênh lệch với một baseline, ghép đúng hai kết quả trên cùng map và seed kênh, lấy trung bình theo giao thức của bài, rồi dùng 50 chênh lệch theo map cho bootstrap hoặc Wilcoxon. Độ lệch chuẩn giữa các seed của Pareto được tính trên các kết quả Pareto. Điểm của feasibility-only nằm trong các so sánh với baseline đó ở mục 8.
+
+Code đối chiếu
+- Pareto-urban-main/strict_local_independent_mappo.py, dòng 2289–2301 và 2598–2615.
+- Pareto-urban-main/train_strict_local_mappo.py, dòng 1159–1167.
+- Pareto-urban-main/urban_same_allocator.py, dòng 73–95.
+- Tài liệu Wilcoxon của SciPy tại https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wilcoxon.html.
+
+
+KẾT QUẢ MÔ HÌNH CHÍNH
+
+Draft9 báo cáo tỷ lệ phục vụ của các checkpoint Pareto theo seed huấn luyện 2027, 2028 và 2029 lần lượt là 97,06%, 97,05% và 97,13%. Giá trị tổng hợp trong draft là 97,08 ± 0,04%, với độ lệch chuẩn mẫu giữa ba seed. Đây là kết quả tác giả báo cáo trên 50 map và năm seed kênh đánh giá.
+
+Từ log mô hình chính trong workspace, tôi xác nhận run Pareto seed 2027 chọn checkpoint global episode 660. Lượt test gốc trong log đạt 48,68/50 UE, tương đương 97,36%, trên channel seed 2027. Giao thức đó đánh giá một lần lấy mẫu kênh. Giá trị 97,06% trong draft cho seed 2027 được báo cáo theo giao thức năm lần lấy mẫu kênh, nên cần checkpoint và các dòng test tương ứng để tái lập.
+
+Workspace chưa có ba checkpoint Pareto chính và dữ liệu theo từng map cho giao thức năm lần lấy mẫu. Vì vậy 97,08 ± 0,04%, các CI và p-value liên quan đến Pareto, và Hình 1 của seed 2028 hiện là các kết quả báo cáo trong draft, chưa được tái lập đầy đủ từ artifact ở đây. Hệ số 4,45× cần thêm log timing đúng giao thức 43 lượt ở mục 7.
+
+Các phép kiểm cấu trúc trên code chính đã xác nhận hình học vùng phủ, cách tính SNR, ngân sách 135 PRB dùng chung, chuẩn hóa công suất trong J và lịch cập nhật PPO nêu ở các mục trên.
+
+Nguồn mô hình chính
+- draft_v9.pdf, §4.1 và Bảng 2 cho các giá trị công bố.
+- Pareto-urban-main/seed_queue_logs/seed_2027.log, dòng 262–263 cho checkpoint và lượt test một seed kênh.
+
+
+PHỤ LỤC — CHẠY LẠI PHẢN VÍ DỤ Ở MỤC 1
+
+Chạy đoạn Python sau từ thư mục Pareto-urban-main bằng môi trường Python của dự án. Đoạn mã dùng chính mask, preview và step của simulator. Các giá trị gain do phép kiểm gán để cố định đúng trạng thái biên.
+
+----- BẮT ĐẦU PYTHON -----
+import itertools
+import numpy as np
+import env
+from ver2 import gym_env
+
+seed = 434
+g_boundary = 2.101408672453524e-10
+poses = [
+    (0, 500, 290, 50),
+    (0, 0, 290, 50),
+    (1000, 0, 290, 50),
+    (0, 1000, 290, 50),
+    (1000, 1000, 290, 50),
+]
+
+def setup():
+    sim = gym_env(seed=(seed,), channel_model="urban", channel_seed=2027)
+    sim.reset(options={"ue_seed": seed})
+    assert sim.ues[0].require_mbps == 10
+    lookup = {tuple(row[:4]): i for i, row in enumerate(sim.candidate_positions)}
+    sim.step(np.array([lookup[pose] for pose in poses], dtype=int))
+    covered = sim.link_features[:, :, 1] > 0
+    assert covered[0, 0]
+    sim.link_gains[:] = np.where(covered, 1e-13, 0.0)
+    sim.link_gains[0, 0] = g_boundary
+    safe_gains = np.maximum(sim.link_gains, np.finfo(float).tiny)
+    sim.link_features[:, :, 2] = np.clip((10 * np.log10(safe_gains) + 200) / 300, 0, 1)
+    sim._build_pareto_pair_masks()
+    return sim
+
+sim = setup()
+assert max(env.data_rate_mbps(p, n, 1e-13)[0]
+           for n, p in itertools.product(range(1, 11), sim.power_levels_w)) < 5
+pair_mask = sim.get_allocation_action_masks()["pair"]
+assert int(sim.pareto_pair_masks.sum()) == 1 and pair_mask[0, 2, 0]
+assert sim.max_prbs == 10
+four_prbs = sim._evaluate_allocation_proposal(0, 1, 4, float(sim.power_levels_w[1]))
+assert four_prbs["reason"] == "accepted" and not pair_mask[0, 3, 1]
+boundary_rate = env.data_rate_mbps(0.1, 3, g_boundary)[0]
+assert boundary_rate < 10 and round(boundary_rate, 12) == 10
+print("4 PRB at 0.2 W, rate accepted by the arbiter:", four_prbs["rate_mbps"])
+print("3 PRB at 0.1 W, raw and rounded rates:", boundary_rate, round(boundary_rate, 12))
+abstain = np.zeros((sim.num_uavs, 3), dtype=int)
+best_full = (0.0, 0, 0)
+best_mask = (0.0, 0, 0)
+for n, p_i in itertools.product(range(1, 11), range(len(sim.power_levels_w))):
+    action = abstain.copy()
+    action[0] = (1, n - 1, p_i)
+    _, reward, _, _, _ = sim.preview_allocation_step(action)
+    result = (reward, n, p_i)
+    best_full = max(best_full, result)
+    if pair_mask[0, n - 1, p_i]:
+        best_mask = max(best_mask, result)
+
+def replay(first_bid):
+    sim = setup()
+    total = 0.0
+    for t in range(sim.num_ues):
+        action = abstain.copy()
+        if t == 0:
+            action[0] = first_bid
+        _, reward, _, _, info = sim.step(action)
+        total += reward
+    return total, info["served_count"]
+
+assert best_full[1:] == (4, 0) and best_mask[0] == 0.0
+full_result = replay((1, 3, 0))
+mask_result = replay((1, 2, 0))
+assert full_result[1] == 1 and np.isclose(full_result[0], 0.9801851851851852)
+assert mask_result == (0.0, 0)
+print("Full bid set (J, served):", full_result)
+print("Pareto-masked set (J, served):", mask_result)
+----- KẾT THÚC PYTHON -----

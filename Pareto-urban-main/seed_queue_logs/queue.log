@@ -1,0 +1,7 @@
+2026-12-02 06:05:48  Queue started: 2027 -> 2028 -> 2029.
+2026-12-02 06:05:48  Waiting for the existing seed 2027 trainer (PID 13896).
+2026-12-02 06:06:26  Existing seed 2027 trainer exited (code -1073741510).
+2026-12-02 06:06:26  Resuming seed 2027. Trainer log: seed_2027.log
+2026-12-02 06:06:28  A queue is already running. Skipping this duplicate launch.
+2026-12-02 06:58:42  Seed 2027 complete, including test and baseline results.
+2026-12-02 06:58:42  Starting seed 2028. Trainer log: seed_2028.log
